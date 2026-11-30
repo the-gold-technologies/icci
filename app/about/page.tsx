@@ -1,5 +1,5 @@
 import JsonLd from "@/components/JsonLd";
-import { ChaptersGrid, LeadersGrid, MoreLink } from "@/components/sections";
+import { BrochureCta, ChaptersGrid, LeadersGrid, MoreLink } from "@/components/sections";
 import { container, delay, Eyebrow, PageBanner, ReadMore, SectionHead } from "@/components/ui";
 import { getLeaders, getPage, paragraphs } from "@/lib/content";
 import { headingTag, pageMetadata } from "@/lib/seo";
@@ -105,6 +105,13 @@ export default async function AboutPage() {
                 <ReadMore paragraphs={paragraphs(mv.visionMore)} light />
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* ───────────── Brochure download ───────────── */}
+        <section id="brochure" className="pb-20 lg:pb-28">
+          <div className={container}>
+            <BrochureCta copy={s.BrochureSection} />
           </div>
         </section>
 

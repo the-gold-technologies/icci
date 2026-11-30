@@ -5,7 +5,7 @@ import type { CSSProperties } from "react";
 import { MembershipForm, type FormCopy } from "./Forms";
 import { delay, SectionHead } from "./ui";
 import type { Person } from "@/lib/content";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Download, FileText, BookOpen } from "lucide-react";
 
 export type Card = { title: string; text: string };
 
@@ -197,7 +197,47 @@ export type EnquiryCopy = FormCopy & {
   eligibilityTitle: string;
   eligibilityText: string;
   formTitle: string;
+  /** Optional "download the paper form" box under Eligibility. Older CMS data lacks these, so defaults apply. */
+  downloadTitle?: string;
+  downloadText?: string;
+  downloadLabel?: string;
+  downloadFile?: string;
 };
+
+const DEFAULT_FORM_PDF = "/forms/ICCI_Membership_Application_Form.pdf";
+
+/** Box linking to the printable membership application form (PDF). */
+function ApplicationFormDownload({ copy }: { copy: EnquiryCopy }) {
+  const file = copy.downloadFile?.trim() || DEFAULT_FORM_PDF;
+  const title = copy.downloadTitle?.trim() || "Membership Application Form";
+  const text =
+    copy.downloadText?.trim() ||
+    "Prefer to apply on paper? Download the application form, fill in all mandatory fields and send it to the ICCI Secretariat with the required documents.";
+  const label = copy.downloadLabel?.trim() || "Download Form (PDF)";
+  return (
+    <div className="mt-5 rounded-2xl border border-zinc-200 bg-white p-6" data-reveal style={delay("160ms")}>
+      <div className="flex items-start gap-4">
+        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-saffron/10 text-saffron">
+          <FileText className="h-5 w-5" strokeWidth={2} aria-hidden />
+        </span>
+        <div>
+          <h3 className="font-semibold text-ink">{title}</h3>
+          <p className="mt-2 text-sm leading-relaxed text-steel">{text}</p>
+          <a
+            href={file}
+            download
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-flex items-center gap-2 rounded-full border border-saffron px-5 py-2.5 text-sm font-semibold text-saffron transition hover:bg-saffron hover:text-white"
+          >
+            <Download className="h-4 w-4" strokeWidth={2} aria-hidden />
+            {label}
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 /** Eligibility + enquiry form. Anchor `#join` is what every "Become a Member" button targets. */
 export function MembershipEnquiry({ copy, categories, email }: { copy: EnquiryCopy; categories: Card[]; email: string | null }) {
@@ -209,10 +249,84 @@ export function MembershipEnquiry({ copy, categories, email }: { copy: EnquiryCo
           <h3 className="font-semibold text-ink">{copy.eligibilityTitle}</h3>
           <p className="mt-2 text-sm leading-relaxed text-steel">{copy.eligibilityText}</p>
         </div>
+        <ApplicationFormDownload copy={copy} />
       </div>
       <div className="rounded-3xl border border-zinc-200 bg-white p-8 shadow-sm lg:p-10" data-reveal style={delay("200ms")}>
         <h3 className="mb-8 text-2xl font-bold text-ink">{copy.formTitle}</h3>
         <MembershipForm copy={copy} categories={categories.map((c) => c.title)} email={email} />
+      </div>
+    </div>
+  );
+}
+
+/** About › Brochure CTA as saved in the CMS. Older CMS data lacks this section, so defaults apply. */
+export type BrochureCopy = Partial<{
+  tagline: string;
+  headline: string;
+  text: string;
+  buttonLabel: string;
+  file: string;
+  meta: string;
+}>;
+
+const DEFAULT_BROCHURE_PDF = "/forms/ICCI_Brochure.pdf";
+
+/** Full-width call to action for downloading the ICCI brochure. */
+export function BrochureCta({ copy = {} }: { copy?: BrochureCopy }) {
+  const pick = (v: string | undefined, d: string) => v?.trim() || d;
+  const tagline = pick(copy.tagline, "ICCI Brochure");
+  const headline = pick(copy.headline, "Everything about ICCI, in one brochure");
+  const text = pick(
+    copy.text,
+    "Who we are, our seven commitments, key initiatives, the industries we represent, our Code of Ethics, membership categories and how to join. Download it, read it offline and share it with your team.",
+  );
+  const label = pick(copy.buttonLabel, "Download Brochure");
+  const meta = pick(copy.meta, "PDF · 8 pages");
+  const file = pick(copy.file, DEFAULT_BROCHURE_PDF);
+
+  return (
+    <div className="relative overflow-hidden rounded-3xl bg-charcoal px-8 py-12 text-white sm:px-12 lg:px-16 lg:py-16" data-reveal>
+      <div className="hatch absolute inset-0 opacity-40" />
+      <div className="relative grid items-center gap-10 lg:grid-cols-[1.5fr_1fr]">
+        <div>
+          <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-saffron">
+            <span className="tricolor inline-block h-1 w-8 rounded-full" />
+            {tagline}
+          </p>
+          <h2 className="mt-5 text-3xl font-bold leading-tight sm:text-4xl">{headline}</h2>
+          <p className="mt-4 max-w-xl leading-relaxed text-white/75">{text}</p>
+          <div className="mt-8 flex flex-wrap items-center gap-5">
+            <a
+              href={file}
+              download
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-saffron px-7 py-3.5 font-semibold text-white shadow-lg shadow-saffron/25 transition hover:-translate-y-0.5 hover:bg-white hover:text-saffron"
+            >
+              <Download className="h-5 w-5" strokeWidth={2} aria-hidden />
+              {label}
+            </a>
+            <span className="inline-flex items-center gap-2 text-sm text-white/60">
+              <FileText className="h-4 w-4" strokeWidth={2} aria-hidden />
+              {meta}
+            </span>
+          </div>
+        </div>
+
+        {/* Brochure cover, drawn in CSS */}
+        <a href={file} download target="_blank" rel="noopener noreferrer" aria-hidden tabIndex={-1} className="group mx-auto hidden w-full max-w-[260px] lg:block">
+          <div className="relative aspect-[210/297] rotate-3 rounded-lg bg-[#13213f] p-6 shadow-2xl ring-1 ring-white/10 transition duration-300 group-hover:rotate-0 group-hover:-translate-y-1">
+            <div className="absolute inset-y-6 left-4 w-px bg-[#c9a14a]/70" />
+            <BookOpen className="h-7 w-7 text-[#c9a14a]" strokeWidth={1.5} aria-hidden />
+            <div className="absolute inset-x-6 bottom-8">
+              <span className="block h-0.5 w-10 bg-[#c9a14a]" />
+              <p className="mt-3 text-lg font-light leading-tight">The unified voice of</p>
+              <p className="text-lg font-bold leading-tight">India&apos;s construction</p>
+              <p className="text-lg font-bold leading-tight text-[#c9a14a]">industry.</p>
+              <p className="mt-4 text-[9px] uppercase tracking-[0.25em] text-white/50">Collaborate · Innovate · Transform</p>
+            </div>
+          </div>
+        </a>
       </div>
     </div>
   );
