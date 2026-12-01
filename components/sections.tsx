@@ -137,39 +137,73 @@ export function ChaptersGrid({ items }: { items: { state: string; head: string; 
 }
 
 /** Membership › Categories section as saved in the CMS (also shown on the home page). */
+export type Category = Card & { fee?: string; billing?: string };
 export type CategoriesCopy = {
-  categories: Card[];
+  categories: Category[];
+  /** Fee terms under the cards (GST, one-time vs annual). */
+  footnote?: string;
   fallbackTitle: string;
   fallbackCtaLabel: string;
   fallbackCtaLink: string;
 };
 
+const tierAccent = ["bg-saffron", "bg-zinc-500", "bg-india-green"];
+
+/** Membership tiers with their fees; the first (highest) tier is shown in dark ink. */
 export function CategoriesGrid({ copy }: { copy: CategoriesCopy }) {
   const items = copy.categories;
+  const hasCta = !!copy.fallbackCtaLabel && !!copy.fallbackCtaLink;
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {items.map((c, i) => (
+    <div>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+        {items.map((c, i) => {
+          const featured = i === 0;
+          return (
+            <article
+              key={i}
+              data-reveal
+              style={delay(`${i * 80}ms`)}
+              className={`relative flex flex-col overflow-hidden rounded-2xl p-6 transition hover:-translate-y-1 hover:shadow-lg lg:p-7 ${
+                featured ? "bg-ink text-white" : "border border-zinc-200 bg-white text-ink"
+              }`}
+            >
+              <span className={`absolute inset-x-0 top-0 h-1 ${tierAccent[i % tierAccent.length]}`} aria-hidden />
+              <p className="text-xs font-bold text-saffron">{String(i + 1).padStart(2, "0")}</p>
+              <h3 className="mt-2 text-xl font-bold tracking-tight">{c.title}</h3>
+              {c.fee && <p className="mt-6 text-[1.75rem] font-bold leading-none tracking-tight">{c.fee}</p>}
+              {c.billing && (
+                <p className={`mt-2 text-[11px] font-semibold uppercase tracking-[0.1em] ${featured ? "text-white/60" : "text-steel"}`}>
+                  {c.billing}
+                </p>
+              )}
+              {c.text && (
+                <p className={`mt-6 border-t pt-5 text-sm leading-relaxed ${featured ? "border-white/15 text-white/75" : "border-zinc-200 text-steel"}`}>
+                  {c.text}
+                </p>
+              )}
+            </article>
+          );
+        })}
+      </div>
+      {(copy.footnote || hasCta) && (
         <div
-          key={i}
           data-reveal
-          style={delay(`${i * 80}ms`)}
-          className={`rounded-2xl bg-white p-6 text-ink transition hover:-translate-y-1 hover:shadow-lg ${i === 0 ? "ring-2 ring-saffron" : ""}`}
+          className="mt-6 flex flex-col gap-4 rounded-2xl border border-dashed border-zinc-300 px-6 py-5 lg:flex-row lg:items-center lg:justify-between lg:gap-10"
         >
-          <h3 className="font-semibold">{c.title}</h3>
-          <p className="mt-2 text-sm leading-relaxed text-steel">{c.text}</p>
+          {copy.footnote && <p className="max-w-3xl text-sm leading-relaxed text-steel">{copy.footnote}</p>}
+          {hasCta && (
+            <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2">
+              {copy.fallbackTitle && <span className="text-sm font-semibold text-ink">{copy.fallbackTitle}</span>}
+              <a
+                href={copy.fallbackCtaLink}
+                className="inline-flex items-center gap-1.5 rounded-full bg-saffron px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-india-green"
+              >
+                {copy.fallbackCtaLabel} <ArrowRight className="h-4 w-4" strokeWidth={2} aria-hidden />
+              </a>
+            </div>
+          )}
         </div>
-      ))}
-      <a
-        href={copy.fallbackCtaLink}
-        data-reveal
-        style={delay(`${items.length * 80}ms`)}
-        className="flex flex-col justify-between rounded-2xl bg-saffron p-6 text-white transition hover:bg-india-green"
-      >
-        <h3 className="font-semibold">{copy.fallbackTitle}</h3>
-        <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold">
-          {copy.fallbackCtaLabel} <ArrowRight className="h-4 w-4" strokeWidth={2} aria-hidden />
-        </span>
-      </a>
+      )}
     </div>
   );
 }
