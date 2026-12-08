@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import Splash from "@/components/Splash";
 import JsonLd from "@/components/JsonLd";
+import CustomCode from "@/components/CustomCode";
 import { SocialRail } from "@/components/Social";
 import { getNav, getSite, SITE_URL } from "@/lib/content";
 import "./globals.css";
@@ -25,8 +26,12 @@ export async function generateMetadata(): Promise<Metadata> {
     title: site.siteTitle,
     description: site.siteDescription,
     applicationName: site.siteTitle,
-    icons: site.favicon ? { icon: site.favicon, apple: site.favicon } : undefined,
-    verification: site.searchConsoleId ? { google: site.searchConsoleId } : undefined,
+    icons: site.favicon
+      ? { icon: site.favicon, apple: site.favicon }
+      : undefined,
+    verification: site.searchConsoleId
+      ? { google: site.searchConsoleId }
+      : undefined,
   };
 }
 
@@ -34,15 +39,26 @@ export async function generateMetadata(): Promise<Metadata> {
 // not when a full page load comes from following a link or going back/forward within the site.
 const splashGate = `try{var n=performance.getEntriesByType("navigation")[0];var reload=n&&n.type==="reload";if(sessionStorage.getItem("icci-splash")&&!reload){document.documentElement.classList.add("no-splash")}sessionStorage.setItem("icci-splash","1")}catch(e){}`;
 
-export default async function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   const [site, nav] = await Promise.all([getSite(), getNav()]);
   const copy = site.footerContent!; // getSite() guarantees it is set
 
   return (
-    <html lang="en" className={`${poppins.variable} antialiased`} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${poppins.variable} antialiased`}
+      suppressHydrationWarning
+    >
+      <head>
+        {/* SEO › Global › Custom header scripts: every tag is placed in <head> */}
+        <CustomCode html={site.customHeaderScripts} placement="head" />
+      </head>
       <body className="min-h-full font-sans">
         <JsonLd data={site.schema} />
-        {site.customHeaderScripts && <div hidden dangerouslySetInnerHTML={{ __html: site.customHeaderScripts }} />}
         {site.gtmId && (
           <noscript>
             <iframe
@@ -68,12 +84,16 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <Footer links={nav.links} site={site} copy={copy} />
         <SocialRail items={site.socialLinks ?? []} />
         <Reveal />
-        {site.customFooterScripts && <div hidden dangerouslySetInnerHTML={{ __html: site.customFooterScripts }} />}
+        {/* SEO › Global › Custom footer scripts: every tag is placed at the end of <body> */}
+        <CustomCode html={site.customFooterScripts} placement="body" />
 
         {/* Analytics load after the page is interactive so they never delay rendering */}
         {site.googleAnalyticsId && (
           <>
-            <Script src={`https://www.googletagmanager.com/gtag/js?id=${site.googleAnalyticsId}`} strategy="afterInteractive" />
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${site.googleAnalyticsId}`}
+              strategy="afterInteractive"
+            />
             <Script id="ga" strategy="afterInteractive">
               {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${site.googleAnalyticsId}');`}
             </Script>
