@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import type { Article } from "@/lib/content";
+import { formatMonthOnly, type Article } from "@/lib/content";
 import { ArrowRight } from "lucide-react";
 
 /** News & Articles › News Browser section as saved in the CMS. */
@@ -17,9 +17,9 @@ export type NewsBrowserCopy = {
   shareCtaLink: string;
 };
 
-// "October 2026" -> { month: "Oct", year: "2026" } for the date column
+// "20 October 2026" -> { month: "Oct", year: "2026" } for the date column (never shows day)
 function splitDate(date: string) {
-  const [month = "", year = ""] = date.split(" ");
+  const [month = "", year = ""] = formatMonthOnly(date).split(" ");
   return { month: month.slice(0, 3), year };
 }
 
@@ -65,8 +65,12 @@ export default function NewsBrowser({ items, copy }: { items: Article[]; copy: N
             <div className="relative aspect-[16/10] overflow-hidden bg-zinc-200 md:aspect-auto md:min-h-[340px]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={lead.img} alt={lead.imgAlt || ""} className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
-              <span className="absolute left-4 top-4 rounded-full bg-saffron px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white">
-                {active === ALL ? copy.latestBadge : active}
+              <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-saffron px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white shadow-lg">
+                <span className="relative flex h-2 w-2" aria-hidden>
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-75 motion-reduce:animate-none" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-white" />
+                </span>
+                {copy.latestBadge || "Latest"}
               </span>
             </div>
             <div className="flex flex-col p-7 lg:p-9">
