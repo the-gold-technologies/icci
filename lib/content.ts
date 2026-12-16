@@ -159,7 +159,6 @@ export type Article = {
   metaTitle: string | null;
   metaDescription: string | null;
   updatedAt: string;
-  createdAt?: string;
 };
 
 const MONTHS: Record<string, number> = {
@@ -204,43 +203,10 @@ export function formatMonthOnly(date: string): string {
   return year ? `${month} ${year}` : month;
 }
 
-function articleTimestamp(article: Article): number {
-  const trimmed = article.date.trim();
-  const iso = /^(\d{4})-(\d{1,2})(?:-(\d{1,2}))?$/.exec(trimmed);
-  if (iso) {
-    return Date.UTC(Number(iso[1]), Number(iso[2]) - 1, Number(iso[3] || 1));
-  }
-
-  let month: number | undefined;
-  let day = 1;
-  let year: number | undefined;
-  for (const raw of trimmed.replace(/,/g, " ").split(/\s+/)) {
-    const lower = raw.toLowerCase();
-    if (month === undefined && lower in MONTHS) {
-      month = MONTHS[lower];
-    } else if (year === undefined && /^\d{4}$/.test(raw)) {
-      year = Number(raw);
-    } else if (/^\d{1,2}$/.test(raw)) {
-      day = Number(raw);
-    }
-  }
-
-  const updatedMs = Date.parse(article.updatedAt) || 0;
-  if (month !== undefined) {
-    const resolvedYear = year ?? (updatedMs ? new Date(updatedMs).getUTCFullYear() : new Date().getUTCFullYear());
-    return Date.UTC(resolvedYear, month, day);
-  }
-  return updatedMs;
-}
-
-const addedAt = (a: Article) => Date.parse(a.createdAt || a.updatedAt) || 0;
-
+/** Articles in the order set in the CMS (News › move up/down); the first is the featured story. */
 export const getNews = cache(async (): Promise<Article[]> => {
   const { data } = await cmsGet<{ data: Article[] }>("/news", [CmsTag.news]);
-  return [...data]
-    // Newest month first; within the same month the most recently added article leads
-    .sort((a, b) => articleTimestamp(b) - articleTimestamp(a) || addedAt(b) - addedAt(a))
-    .map((article) => ({ ...article, date: formatMonthOnly(article.date) }));
+  return data.map((article) => ({ ...article, date: formatMonthOnly(article.date) }));
 });
 
 // ── Events (Events) ──
