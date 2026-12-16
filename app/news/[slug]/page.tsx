@@ -5,7 +5,7 @@ import JsonLd from "@/components/JsonLd";
 import { container } from "@/components/ui";
 import { getNews, getPage, getSite } from "@/lib/content";
 import { absoluteUrl, buildMetadata } from "@/lib/seo";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ExternalLink } from "lucide-react";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -79,6 +79,17 @@ export default async function ArticlePage({ params }: Props) {
             <p key={i}>{p}</p>
           ))}
         </div>
+        {article.link && (
+          <a
+            href={article.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group mt-10 inline-flex items-center gap-2 rounded-full bg-saffron px-6 py-3 text-sm font-semibold text-white transition hover:bg-ink"
+          >
+            View original post
+            <ExternalLink className="h-4 w-4 transition group-hover:translate-x-0.5" strokeWidth={2.25} aria-hidden />
+          </a>
+        )}
       </article>
 
       {/* ───────────── More news ───────────── */}

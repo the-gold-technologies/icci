@@ -154,6 +154,8 @@ export type Article = {
   imgAlt: string | null;
   excerpt: string;
   body: string[];
+  /** Optional external link (e.g. the LinkedIn post) */
+  link?: string | null;
   metaTitle: string | null;
   metaDescription: string | null;
   updatedAt: string;
