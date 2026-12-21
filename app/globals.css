@@ -267,3 +267,300 @@ html.no-splash .splash {
     transform: none !important;
   }
 }
+
+/* Rich text from the CMS (legal pages): the HTML the CMS editor (Quill 2) saves. Lists come as
+   <ol><li data-list="bullet|ordered" class="ql-indent-N"><span class="ql-ui"></span>…</li></ol>;
+   plain <ul>/<ol> (seeded content) is styled too. */
+.legal-body {
+  color: var(--color-steel);
+  line-height: 1.75;
+  overflow-wrap: break-word;
+  counter-reset: list-0 list-1 list-2 list-3 list-4 list-5 list-6 list-7 list-8;
+}
+.legal-body > * + * {
+  margin-top: 1rem;
+}
+.legal-body h1,
+.legal-body h2,
+.legal-body h3,
+.legal-body h4 {
+  color: var(--color-ink);
+  letter-spacing: -0.01em;
+  scroll-margin-top: 7rem;
+}
+.legal-body h1 {
+  margin-top: 2.75rem;
+  font-size: 1.875rem;
+  line-height: 1.2;
+  font-weight: 700;
+}
+.legal-body h2 {
+  margin-top: 2.5rem;
+  font-size: 1.5rem;
+  line-height: 1.3;
+  font-weight: 700;
+}
+.legal-body h3 {
+  margin-top: 1.75rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+.legal-body h4 {
+  margin-top: 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.legal-body > :first-child {
+  margin-top: 0;
+}
+.legal-body strong {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.legal-body em {
+  font-style: italic;
+}
+.legal-body u {
+  text-decoration: underline;
+}
+.legal-body s {
+  text-decoration: line-through;
+}
+.legal-body a {
+  color: var(--color-saffron);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.legal-body a:hover {
+  color: var(--color-india-green);
+}
+.legal-body blockquote {
+  border-left: 4px solid var(--color-saffron);
+  background: var(--color-cream);
+  padding: 0.75rem 1.25rem;
+  border-radius: 0 0.75rem 0.75rem 0;
+  color: var(--color-ink);
+}
+.legal-body img {
+  display: inline-block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+}
+.legal-body .ql-align-center {
+  text-align: center;
+}
+.legal-body .ql-align-right {
+  text-align: right;
+}
+.legal-body .ql-align-justify {
+  text-align: justify;
+}
+
+/* Plain lists (seeded content) */
+.legal-body ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+}
+.legal-body ol {
+  padding-left: 1.5rem;
+}
+.legal-body ol > li:not([data-list]) {
+  list-style: decimal;
+}
+.legal-body ul > li::marker,
+.legal-body ol > li::marker {
+  color: var(--color-saffron);
+}
+.legal-body li + li {
+  margin-top: 0.5rem;
+}
+
+/* Quill lists: markers drawn by .ql-ui, numbering by counters, nesting by .ql-indent-N */
+.legal-body ol:has(> li[data-list]) {
+  padding-left: 0;
+}
+.legal-body li[data-list] {
+  list-style: none;
+  position: relative;
+  padding-left: 1.5em;
+}
+.legal-body li[data-list] > .ql-ui {
+  position: absolute;
+  left: 0;
+}
+.legal-body li[data-list] > .ql-ui::before {
+  display: inline-block;
+  width: 1.2em;
+  color: var(--color-saffron);
+}
+.legal-body li[data-list="bullet"] > .ql-ui::before {
+  content: "\2022";
+  font-weight: 700;
+}
+.legal-body p,
+.legal-body h1,
+.legal-body h2,
+.legal-body h3,
+.legal-body h4,
+.legal-body blockquote {
+  counter-set: list-0 list-1 list-2 list-3 list-4 list-5 list-6 list-7 list-8;
+}
+.legal-body li[data-list="ordered"]:not([class*="ql-indent-"]) {
+  counter-increment: list-0;
+}
+.legal-body li[data-list="ordered"]:not([class*="ql-indent-"]) > .ql-ui::before {
+  content: counter(list-0, decimal) ". ";
+}
+.legal-body li[data-list="ordered"].ql-indent-1 {
+  counter-increment: list-1;
+}
+.legal-body li[data-list="ordered"].ql-indent-1 > .ql-ui::before {
+  content: counter(list-1, lower-alpha) ". ";
+}
+.legal-body li[data-list].ql-indent-1 {
+  counter-set: list-2 list-3 list-4 list-5 list-6 list-7 list-8;
+}
+.legal-body li.ql-indent-1 {
+  margin-left: 1.5em;
+}
+.legal-body p.ql-indent-1,
+.legal-body h1.ql-indent-1,
+.legal-body h2.ql-indent-1,
+.legal-body h3.ql-indent-1,
+.legal-body h4.ql-indent-1 {
+  padding-left: 3em;
+}
+.legal-body li[data-list="ordered"].ql-indent-2 {
+  counter-increment: list-2;
+}
+.legal-body li[data-list="ordered"].ql-indent-2 > .ql-ui::before {
+  content: counter(list-2, lower-roman) ". ";
+}
+.legal-body li[data-list].ql-indent-2 {
+  counter-set: list-3 list-4 list-5 list-6 list-7 list-8;
+}
+.legal-body li.ql-indent-2 {
+  margin-left: 3.0em;
+}
+.legal-body p.ql-indent-2,
+.legal-body h1.ql-indent-2,
+.legal-body h2.ql-indent-2,
+.legal-body h3.ql-indent-2,
+.legal-body h4.ql-indent-2 {
+  padding-left: 6em;
+}
+.legal-body li[data-list="ordered"].ql-indent-3 {
+  counter-increment: list-3;
+}
+.legal-body li[data-list="ordered"].ql-indent-3 > .ql-ui::before {
+  content: counter(list-3, decimal) ". ";
+}
+.legal-body li[data-list].ql-indent-3 {
+  counter-set: list-4 list-5 list-6 list-7 list-8;
+}
+.legal-body li.ql-indent-3 {
+  margin-left: 4.5em;
+}
+.legal-body p.ql-indent-3,
+.legal-body h1.ql-indent-3,
+.legal-body h2.ql-indent-3,
+.legal-body h3.ql-indent-3,
+.legal-body h4.ql-indent-3 {
+  padding-left: 9em;
+}
+.legal-body li[data-list="ordered"].ql-indent-4 {
+  counter-increment: list-4;
+}
+.legal-body li[data-list="ordered"].ql-indent-4 > .ql-ui::before {
+  content: counter(list-4, lower-alpha) ". ";
+}
+.legal-body li[data-list].ql-indent-4 {
+  counter-set: list-5 list-6 list-7 list-8;
+}
+.legal-body li.ql-indent-4 {
+  margin-left: 6.0em;
+}
+.legal-body p.ql-indent-4,
+.legal-body h1.ql-indent-4,
+.legal-body h2.ql-indent-4,
+.legal-body h3.ql-indent-4,
+.legal-body h4.ql-indent-4 {
+  padding-left: 12em;
+}
+.legal-body li[data-list="ordered"].ql-indent-5 {
+  counter-increment: list-5;
+}
+.legal-body li[data-list="ordered"].ql-indent-5 > .ql-ui::before {
+  content: counter(list-5, lower-roman) ". ";
+}
+.legal-body li[data-list].ql-indent-5 {
+  counter-set: list-6 list-7 list-8;
+}
+.legal-body li.ql-indent-5 {
+  margin-left: 7.5em;
+}
+.legal-body p.ql-indent-5,
+.legal-body h1.ql-indent-5,
+.legal-body h2.ql-indent-5,
+.legal-body h3.ql-indent-5,
+.legal-body h4.ql-indent-5 {
+  padding-left: 15em;
+}
+.legal-body li[data-list="ordered"].ql-indent-6 {
+  counter-increment: list-6;
+}
+.legal-body li[data-list="ordered"].ql-indent-6 > .ql-ui::before {
+  content: counter(list-6, decimal) ". ";
+}
+.legal-body li[data-list].ql-indent-6 {
+  counter-set: list-7 list-8;
+}
+.legal-body li.ql-indent-6 {
+  margin-left: 9.0em;
+}
+.legal-body p.ql-indent-6,
+.legal-body h1.ql-indent-6,
+.legal-body h2.ql-indent-6,
+.legal-body h3.ql-indent-6,
+.legal-body h4.ql-indent-6 {
+  padding-left: 18em;
+}
+.legal-body li[data-list="ordered"].ql-indent-7 {
+  counter-increment: list-7;
+}
+.legal-body li[data-list="ordered"].ql-indent-7 > .ql-ui::before {
+  content: counter(list-7, lower-alpha) ". ";
+}
+.legal-body li[data-list].ql-indent-7 {
+  counter-set: list-8;
+}
+.legal-body li.ql-indent-7 {
+  margin-left: 10.5em;
+}
+.legal-body p.ql-indent-7,
+.legal-body h1.ql-indent-7,
+.legal-body h2.ql-indent-7,
+.legal-body h3.ql-indent-7,
+.legal-body h4.ql-indent-7 {
+  padding-left: 21em;
+}
+.legal-body li[data-list="ordered"].ql-indent-8 {
+  counter-increment: list-8;
+}
+.legal-body li[data-list="ordered"].ql-indent-8 > .ql-ui::before {
+  content: counter(list-8, lower-roman) ". ";
+}
+.legal-body li.ql-indent-8 {
+  margin-left: 12.0em;
+}
+.legal-body p.ql-indent-8,
+.legal-body h1.ql-indent-8,
+.legal-body h2.ql-indent-8,
+.legal-body h3.ql-indent-8,
+.legal-body h4.ql-indent-8 {
+  padding-left: 24em;
+}
+.legal-body li[data-list]:not([class*="ql-indent-"]) {
+  counter-set: list-1 list-2 list-3 list-4 list-5 list-6 list-7 list-8;
+}

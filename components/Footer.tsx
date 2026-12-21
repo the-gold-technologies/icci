@@ -2,6 +2,8 @@ import Link from "next/link";
 import { LogoLockup } from "./Logo";
 import { SocialRow } from "./Social";
 import { container } from "./ui";
+import { CookieSettingsButton } from "./CookieConsent";
+import { LEGAL_PAGES } from "@/lib/legal";
 import type { FooterContent, NavLink, SiteConfig } from "@/lib/content";
 
 // Rendered once in the root layout. Everything comes from the CMS: quick links (Navigation › Menu Links),
@@ -46,9 +48,23 @@ export default function Footer({ links, site, copy }: { links: NavLink[]; site: 
         </div>
       </div>
       <div className="border-t border-zinc-300">
-        <p className={`${container} py-6 text-xs text-steel`}>
-          © {new Date().getFullYear()} {copy.copyrightText}
-        </p>
+        <div className={`${container} flex flex-col gap-3 py-6 text-xs text-steel sm:flex-row sm:items-center sm:justify-between`}>
+          <p>
+            © {new Date().getFullYear()} {copy.copyrightText}
+          </p>
+          <ul className="flex flex-wrap gap-x-5 gap-y-2">
+            {LEGAL_PAGES.map((l) => (
+              <li key={l.path}>
+                <Link href={l.path} className="hover:text-saffron">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <CookieSettingsButton className="hover:text-saffron" />
+            </li>
+          </ul>
+        </div>
       </div>
     </footer>
   );

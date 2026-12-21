@@ -7,6 +7,7 @@ import Reveal from "@/components/Reveal";
 import Splash from "@/components/Splash";
 import JsonLd from "@/components/JsonLd";
 import CustomCode from "@/components/CustomCode";
+import CookieConsent, { consentDefaults } from "@/components/CookieConsent";
 import { SocialRail } from "@/components/Social";
 import { getNav, getSite, SITE_URL } from "@/lib/content";
 import "./globals.css";
@@ -54,6 +55,8 @@ export default async function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        {/* Google Consent Mode defaults: analytics stay off until the visitor accepts the cookie banner */}
+        <script dangerouslySetInnerHTML={{ __html: consentDefaults }} />
         {/* SEO › Global › Custom header scripts: every tag is placed in <head> */}
         <CustomCode html={site.customHeaderScripts} placement="head" />
       </head>
@@ -84,6 +87,7 @@ export default async function RootLayout({
         <Footer links={nav.links} site={site} copy={copy} />
         <SocialRail items={site.socialLinks ?? []} />
         <Reveal />
+        <CookieConsent />
         {/* SEO › Global › Custom footer scripts: every tag is placed at the end of <body> */}
         <CustomCode html={site.customFooterScripts} placement="body" />
 
