@@ -9,9 +9,13 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "").replace(/\/$/, 
 
 /** CMS long-text fields keep paragraphs separated by a blank line. */
 export function paragraphs(value: unknown): string[] {
-  if (Array.isArray(value)) return value.filter((p): p is string => typeof p === "string" && !!p.trim());
+  if (Array.isArray(value))
+    return value.filter((p): p is string => typeof p === "string" && !!p.trim());
   if (typeof value !== "string") return [];
-  return value.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+  return value
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean);
 }
 
 // ── Global settings (SEO › Global, Navigation › Social Media & Footer) ──
@@ -55,7 +59,9 @@ export const getSite = cache(async (): Promise<SiteConfig> => {
   const { data } = await cmsGet<{ data: SiteConfig | null }>("/seo/global", [CmsTag.site]);
   if (!data) throw new Error("[cms] Global settings have not been saved in the CMS (SEO › Global)");
   if (!data.footerContent) {
-    throw new Error("[cms] Header & footer copy has not been saved in the CMS (Navigation › Social Media & Footer)");
+    throw new Error(
+      "[cms] Header & footer copy has not been saved in the CMS (Navigation › Social Media & Footer)",
+    );
   }
   return data;
 });
@@ -115,10 +121,14 @@ export type PageSeo = {
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type Sections = Record<string, any>;
 
-export const getPage = cache(async (slug: string): Promise<{ sections: Sections; seo: PageSeo | null }> => {
-  const json = await cmsGet<{ data: Sections; seo: PageSeo | null }>(`/pages/${slug}`, [CmsTag.page(slug)]);
-  return { sections: json.data, seo: json.seo };
-});
+export const getPage = cache(
+  async (slug: string): Promise<{ sections: Sections; seo: PageSeo | null }> => {
+    const json = await cmsGet<{ data: Sections; seo: PageSeo | null }>(`/pages/${slug}`, [
+      CmsTag.page(slug),
+    ]);
+    return { sections: json.data, seo: json.seo };
+  },
+);
 
 // ── Leaders (Leaders) ──
 
@@ -162,23 +172,45 @@ export type Article = {
 };
 
 const MONTHS: Record<string, number> = {
-  jan: 0, january: 0,
-  feb: 1, february: 1,
-  mar: 2, march: 2,
-  apr: 3, april: 3,
+  jan: 0,
+  january: 0,
+  feb: 1,
+  february: 1,
+  mar: 2,
+  march: 2,
+  apr: 3,
+  april: 3,
   may: 4,
-  jun: 5, june: 5,
-  jul: 6, july: 6,
-  aug: 7, august: 7,
-  sep: 8, sept: 8, september: 8,
-  oct: 9, october: 9,
-  nov: 10, november: 10,
-  dec: 11, december: 11,
+  jun: 5,
+  june: 5,
+  jul: 6,
+  july: 6,
+  aug: 7,
+  august: 7,
+  sep: 8,
+  sept: 8,
+  september: 8,
+  oct: 9,
+  october: 9,
+  nov: 10,
+  november: 10,
+  dec: 11,
+  december: 11,
 };
 
 const FULL_MONTHS = [
-  "January", "February", "March", "April", "May", "June",
-  "July", "August", "September", "October", "November", "December",
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
 ];
 
 /** Remove day-of-month numbers so only the month (and optional year) is displayed. */

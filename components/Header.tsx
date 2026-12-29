@@ -71,7 +71,7 @@ export default function Header({
               className="h-11 w-auto shrink-0 lg:h-14"
             />
             <span
-              className={`text-xs font-medium uppercase leading-[1.16] tracking-normal transition-colors sm:text-sm ${
+              className={`text-xs leading-[1.16] font-medium tracking-normal uppercase transition-colors sm:text-sm ${
                 overHero ? "text-white" : "font-semibold text-ink"
               }`}
             >
@@ -92,7 +92,12 @@ export default function Header({
                     }`}
                   >
                     {n.label}
-                    <svg className="h-3.5 w-3.5 transition group-hover:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden>
+                    <svg
+                      className="h-3.5 w-3.5 transition group-hover:rotate-180"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                      aria-hidden
+                    >
                       <path
                         fillRule="evenodd"
                         d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
@@ -100,17 +105,28 @@ export default function Header({
                       />
                     </svg>
                   </Link>
-                  <div className="absolute left-0 top-full z-50 hidden pt-2 group-hover:block group-focus-within:block">
+                  <div className="absolute top-full left-0 z-50 hidden pt-2 group-focus-within:block group-hover:block">
                     <div className="w-72 rounded-2xl border border-zinc-200 bg-white p-2 shadow-xl shadow-black/10">
                       {n.children.map((child) => (
-                        <Link key={child.id} href={child.href} className="flex items-center gap-3 rounded-xl p-2.5 transition hover:bg-zinc-50">
+                        <Link
+                          key={child.id}
+                          href={child.href}
+                          className="flex items-center gap-3 rounded-xl p-2.5 transition hover:bg-zinc-50"
+                        >
                           {child.image && (
                             // eslint-disable-next-line @next/next/no-img-element
-                            <img src={child.image} alt="" loading="lazy" className="h-10 w-10 shrink-0 rounded-lg object-cover" />
+                            <img
+                              src={child.image}
+                              alt=""
+                              loading="lazy"
+                              className="h-10 w-10 shrink-0 rounded-lg object-cover"
+                            />
                           )}
                           <div className="min-w-0">
                             <p className="text-sm font-semibold text-ink">{child.label}</p>
-                            {child.description && <p className="line-clamp-1 text-xs text-steel">{child.description}</p>}
+                            {child.description && (
+                              <p className="line-clamp-1 text-xs text-steel">{child.description}</p>
+                            )}
                           </div>
                         </Link>
                       ))}
@@ -131,7 +147,7 @@ export default function Header({
               <Link
                 key={a.id}
                 href={a.href}
-                className="ml-10 whitespace-nowrap rounded-full bg-saffron px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-india-green"
+                className="ml-10 rounded-full bg-saffron px-5 py-2.5 text-sm font-semibold whitespace-nowrap text-white transition hover:bg-india-green"
               >
                 {a.label}
               </Link>
@@ -145,14 +161,21 @@ export default function Header({
             onClick={() => setOpen((o) => !o)}
             className={`flex h-10 w-10 items-center justify-center rounded-md lg:hidden ${overHero ? "text-white" : "text-ink"}`}
           >
-            <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden>
+            <svg
+              viewBox="0 0 24 24"
+              className="h-6 w-6"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              aria-hidden
+            >
               {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
             </svg>
           </button>
         </div>
 
         {open && (
-          <nav className="border-t border-zinc-200 px-4 pb-6 pt-2 sm:px-6 lg:hidden">
+          <nav className="border-t border-zinc-200 px-4 pt-2 pb-6 sm:px-6 lg:hidden">
             {links.map((n) => (
               <div key={n.id} className="border-b border-zinc-100 py-3">
                 <Link href={n.href} onClick={close} className="block font-medium text-ink">
@@ -169,11 +192,18 @@ export default function Header({
                       >
                         {child.image && (
                           // eslint-disable-next-line @next/next/no-img-element
-                          <img src={child.image} alt="" loading="lazy" className="h-8 w-8 shrink-0 rounded-md object-cover" />
+                          <img
+                            src={child.image}
+                            alt=""
+                            loading="lazy"
+                            className="h-8 w-8 shrink-0 rounded-md object-cover"
+                          />
                         )}
                         <div>
                           <p className="font-medium text-ink">{child.label}</p>
-                          {child.description && <p className="text-xs text-steel">{child.description}</p>}
+                          {child.description && (
+                            <p className="text-xs text-steel">{child.description}</p>
+                          )}
                         </div>
                       </Link>
                     ))}

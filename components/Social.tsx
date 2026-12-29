@@ -8,7 +8,10 @@ type Key = "facebook" | "instagram" | "linkedin" | "x" | "youtube";
 // Brand marks drawn inline (lucide has no brand icons). All on a 24×24 grid.
 const icons: Record<Key, ReactNode> = {
   facebook: (
-    <path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.4H7.7V14h2.7v8h3.1Z" />
+    <path
+      fill="currentColor"
+      d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.4H7.7V14h2.7v8h3.1Z"
+    />
   ),
   instagram: (
     <g fill="none" stroke="currentColor" strokeWidth={2}>
@@ -24,7 +27,10 @@ const icons: Record<Key, ReactNode> = {
     />
   ),
   x: (
-    <path fill="currentColor" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.78L17.75 3Zm-1.08 16.17h1.7L7.4 4.73H5.58l11.09 14.44Z" />
+    <path
+      fill="currentColor"
+      d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.78L17.75 3Zm-1.08 16.17h1.7L7.4 4.73H5.58l11.09 14.44Z"
+    />
   ),
   youtube: (
     <path
@@ -52,12 +58,16 @@ function Icon({ name, className = "h-5 w-5" }: { name: Key; className?: string }
 }
 
 // Profile URLs open in a new tab; relative links stay in the same one.
-const external = (href: string) => (href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {});
+const external = (href: string) =>
+  href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {};
 
 /** Fixed brand-coloured tabs on the left edge of every page (hidden on small screens, where they'd cover text). */
 export function SocialRail({ items }: { items: SocialLink[] }) {
   return (
-    <nav aria-label="Social media" className="fixed left-0 top-1/2 z-40 hidden -translate-y-1/2 flex-col gap-1 md:flex">
+    <nav
+      aria-label="Social media"
+      className="fixed top-1/2 left-0 z-40 hidden -translate-y-1/2 flex-col gap-1 md:flex"
+    >
       {items.map((s) => {
         const key = s.key as Key;
         if (!icons[key]) return null;

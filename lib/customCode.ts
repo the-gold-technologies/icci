@@ -10,14 +10,7 @@ export type CodeTag = {
 };
 
 /** Tags that are valid inside <head>. Anything else is only rendered in <body>. */
-export const HEAD_TAGS = new Set([
-  "script",
-  "noscript",
-  "style",
-  "meta",
-  "link",
-  "base",
-]);
+export const HEAD_TAGS = new Set(["script", "noscript", "style", "meta", "link", "base"]);
 
 const VOID_TAGS = new Set(["meta", "link", "base"]);
 const RAW_TAGS = new Set(["script", "style", "noscript"]);

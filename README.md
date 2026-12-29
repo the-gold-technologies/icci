@@ -93,12 +93,12 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ## Available Scripts
 
-| Command | Action |
-| :--- | :--- |
-| `npm run dev` | Starts the Next.js development server on port `3000` |
-| `npm run build` | Builds the optimized production bundle |
-| `npm run start` | Runs the built application in production mode |
-| `npm run lint` | Runs ESLint code quality checks |
+| Command         | Action                                               |
+| :-------------- | :--------------------------------------------------- |
+| `npm run dev`   | Starts the Next.js development server on port `3000` |
+| `npm run build` | Builds the optimized production bundle               |
+| `npm run start` | Runs the built application in production mode        |
+| `npm run lint`  | Runs ESLint code quality checks                      |
 
 ---
 

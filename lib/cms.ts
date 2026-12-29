@@ -36,7 +36,8 @@ async function cmsFetch(path: string, tags: string[]): Promise<Response> {
 export async function cmsGet<T>(path: string, tags: string[]): Promise<T> {
   const res = await cmsFetch(`/api${path}`, tags);
   const json = await res.json();
-  if (!res.ok || !json.success) throw new Error(`[cms] GET /api${path} failed: ${json.error || res.status}`);
+  if (!res.ok || !json.success)
+    throw new Error(`[cms] GET /api${path} failed: ${json.error || res.status}`);
   return json as T;
 }
 
@@ -48,7 +49,9 @@ export async function cmsText(path: string, tags: string[]): Promise<string | nu
 
 // Records a form submission in the CMS inbox; the CMS also emails the enquiry to the secretariat.
 // Returns false when it wasn't saved.
-export async function cmsPostSubmission(fields: Record<string, string | undefined>): Promise<boolean> {
+export async function cmsPostSubmission(
+  fields: Record<string, string | undefined>,
+): Promise<boolean> {
   const secret = process.env.CMS_SHARED_SECRET;
   if (!CMS_URL || !secret) {
     console.error("[cms] CMS_URL and CMS_SHARED_SECRET must be set to receive form submissions");

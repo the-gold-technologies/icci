@@ -69,7 +69,14 @@ function Success({ copy, onReset }: { copy: FormCopy; onReset: () => void }) {
   return (
     <div className="flex flex-col items-center justify-center rounded-xl border border-emerald-200 bg-emerald-50 p-10 text-center">
       <div className="flex h-12 w-12 items-center justify-center rounded-full bg-india-green text-white">
-        <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={2.5} aria-hidden>
+        <svg
+          viewBox="0 0 24 24"
+          className="h-6 w-6"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={2.5}
+          aria-hidden
+        >
           <path d="M5 12l5 5L19 7" />
         </svg>
       </div>
@@ -103,7 +110,9 @@ function EnquiryForm({
         if (!spec) return null;
         return (
           <label key={f.name} className={`block ${spec.wide ? "sm:col-span-2" : ""}`}>
-            <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-steel">{f.label}</span>
+            <span className="mb-1.5 block text-xs font-semibold tracking-wide text-steel uppercase">
+              {f.label}
+            </span>
             {spec.kind === "select" ? (
               <select required={spec.required} name={f.name} defaultValue="" className={input}>
                 <option value="" disabled>
@@ -114,9 +123,21 @@ function EnquiryForm({
                 ))}
               </select>
             ) : spec.kind === "textarea" ? (
-              <textarea required={spec.required} name={f.name} rows={4} className={input} placeholder={f.placeholder} />
+              <textarea
+                required={spec.required}
+                name={f.name}
+                rows={4}
+                className={input}
+                placeholder={f.placeholder}
+              />
             ) : (
-              <input required={spec.required} type={spec.kind} name={f.name} className={input} placeholder={f.placeholder} />
+              <input
+                required={spec.required}
+                type={spec.kind}
+                name={f.name}
+                className={input}
+                placeholder={f.placeholder}
+              />
             )}
           </label>
         );
@@ -139,7 +160,15 @@ function EnquiryForm({
 }
 
 /** Membership enquiry; `categories` = Membership › Categories titles. */
-export function MembershipForm({ copy, categories, email }: { copy: FormCopy; categories: string[]; email: string | null }) {
+export function MembershipForm({
+  copy,
+  categories,
+  email,
+}: {
+  copy: FormCopy;
+  categories: string[];
+  email: string | null;
+}) {
   return <EnquiryForm formType="membership" copy={copy} options={categories} email={email} />;
 }
 

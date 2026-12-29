@@ -33,7 +33,10 @@ export default function Reveal() {
 
   // Once the intro splash has played, later page entrances shouldn't wait for it.
   useEffect(() => {
-    const id = setTimeout(() => document.documentElement.style.setProperty("--after-splash", "0s"), 2600);
+    const id = setTimeout(
+      () => document.documentElement.style.setProperty("--after-splash", "0s"),
+      2600,
+    );
     return () => clearTimeout(id);
   }, []);
 

@@ -22,28 +22,20 @@ function TierHead({
   return (
     <div data-reveal>
       <p
-        className={`flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] ${green ? "text-india-green" : "text-saffron"}`}
+        className={`flex items-center gap-3 text-xs font-semibold tracking-[0.2em] uppercase ${green ? "text-india-green" : "text-saffron"}`}
       >
         <span
           className={`inline-block h-1 w-8 rounded-full ${green ? "bg-india-green" : "bg-saffron"}`}
         />
         {label}
       </p>
-      <h2 className="mt-3 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-        {title}
-      </h2>
+      <h2 className="mt-3 text-2xl font-bold tracking-tight text-ink sm:text-3xl">{title}</h2>
     </div>
   );
 }
 
 /** "Read profile" button + the full bio in a native popover (no client JS). */
-function ReadProfile({
-  person,
-  readProfileLabel,
-}: {
-  person: Person;
-  readProfileLabel: string;
-}) {
+function ReadProfile({ person, readProfileLabel }: { person: Person; readProfileLabel: string }) {
   if (person.bio.length === 0) return null;
   const popId = `bio-${person.slug}`;
   return (
@@ -53,8 +45,7 @@ function ReadProfile({
         popoverTarget={popId}
         className="inline-flex items-center gap-1 text-xs font-semibold text-saffron hover:text-india-green"
       >
-        {readProfileLabel}{" "}
-        <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} aria-hidden />
+        {readProfileLabel} <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} aria-hidden />
       </button>
       <div
         id={popId}
@@ -66,7 +57,7 @@ function ReadProfile({
             <PersonPhoto person={person} />
           </div>
           <div className="min-w-0 flex-1">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-saffron">
+            <p className="text-[11px] font-semibold tracking-[0.12em] text-saffron uppercase">
               {person.role}
             </p>
             <h3 className="text-xl font-semibold text-ink">{person.name}</h3>
@@ -121,21 +112,17 @@ function WideCard({
       >
         <PersonPhoto person={person} />
       </div>
-      <div
-        className={`flex min-w-0 flex-1 flex-col ${featured ? "p-6 lg:p-8" : "p-5"}`}
-      >
-        <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-saffron">
+      <div className={`flex min-w-0 flex-1 flex-col ${featured ? "p-6 lg:p-8" : "p-5"}`}>
+        <p className="text-[10px] font-semibold tracking-[0.12em] text-saffron uppercase">
           {person.role}
         </p>
         <h3
-          className={`mt-1 font-semibold leading-snug text-ink ${featured ? "text-2xl" : "text-lg"}`}
+          className={`mt-1 leading-snug font-semibold text-ink ${featured ? "text-2xl" : "text-lg"}`}
         >
           {person.name}
         </h3>
         {person.org && (
-          <p className="mt-1 text-xs font-medium leading-snug text-ink/70">
-            {person.org}
-          </p>
+          <p className="mt-1 text-xs leading-snug font-medium text-ink/70">{person.org}</p>
         )}
         {featured ? (
           <div className="mt-4 space-y-3 leading-relaxed text-steel">
@@ -144,11 +131,7 @@ function WideCard({
             ))}
           </div>
         ) : (
-          bio[0] && (
-            <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-steel">
-              {bio[0]}
-            </p>
-          )
+          bio[0] && <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-steel">{bio[0]}</p>
         )}
         <div className="mt-auto pt-4">
           <ReadProfile person={person} readProfileLabel={readProfileLabel} />
@@ -178,22 +161,17 @@ function MemberCard({
       className="group flex scroll-mt-28 flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white transition hover:-translate-y-1 hover:border-saffron hover:shadow-lg"
     >
       <div className="relative aspect-square overflow-hidden bg-zinc-100">
-        <PersonPhoto
-          person={person}
-          className="transition duration-500 group-hover:scale-105"
-        />
+        <PersonPhoto person={person} className="transition duration-500 group-hover:scale-105" />
       </div>
       <div className="flex flex-1 flex-col justify-between p-4">
         <div>
-          <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-india-green">
+          <p className="text-[10px] font-semibold tracking-[0.12em] text-india-green uppercase">
             {label}
           </p>
-          <h3 className="mt-1 text-base font-semibold leading-snug text-ink group-hover:text-saffron">
+          <h3 className="mt-1 text-base leading-snug font-semibold text-ink group-hover:text-saffron">
             {person.name}
           </h3>
-          {person.org && (
-            <p className="mt-1 text-xs text-steel">{person.org}</p>
-          )}
+          {person.org && <p className="mt-1 text-xs text-steel">{person.org}</p>}
         </div>
         <div className="mt-4">
           <ReadProfile person={person} readProfileLabel={readProfileLabel} />
@@ -204,10 +182,7 @@ function MemberCard({
 }
 
 export default async function LeadershipPage() {
-  const [page, leaders] = await Promise.all([
-    getPage("leadership"),
-    getLeaders(),
-  ]);
+  const [page, leaders] = await Promise.all([getPage("leadership"), getLeaders()]);
 
   const s = page.sections;
   const rosterSec = s.RosterSection;
@@ -220,8 +195,7 @@ export default async function LeadershipPage() {
   const byName = (a: Person, b: Person) =>
     a.name.localeCompare(b.name, "en", { sensitivity: "base" });
   const exec = [...leaders.executive].sort(byName);
-  const byRole = (...roles: string[]) =>
-    bearers.filter((p) => roles.includes(p.role));
+  const byRole = (...roles: string[]) => bearers.filter((p) => roles.includes(p.role));
   const president = byRole("National President");
   const vicePresidents = byRole("National Vice President").sort(byName);
   const secretaryTreasurer = byRole(
@@ -240,10 +214,7 @@ export default async function LeadershipPage() {
   return (
     <main>
       <JsonLd data={page.seo?.schema} />
-      <PageBanner
-        hero={s.LeadershipHeroSection}
-        as={headingTag(page.seo?.headingOptions)}
-      />
+      <PageBanner hero={s.LeadershipHeroSection} as={headingTag(page.seo?.headingOptions)} />
 
       {/* ───────────── At a glance ───────────── */}
       <section className={`${section} border-b border-zinc-200 bg-cream`}>
@@ -251,7 +222,7 @@ export default async function LeadershipPage() {
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
             {roster.map((r: { label: string; people: Person[] }, i: number) => (
               <div key={r.label} data-reveal style={delay(`${i * 80}ms`)}>
-                <p className="text-[11px] font-semibold uppercase tracking-wide text-saffron">
+                <p className="text-[11px] font-semibold tracking-wide text-saffron uppercase">
                   {r.label}
                 </p>
                 <ul className="mt-2 space-y-1">
@@ -266,12 +237,8 @@ export default async function LeadershipPage() {
               </div>
             ))}
           </div>
-          <div
-            data-reveal
-            style={delay("400ms")}
-            className="mt-10 border-t border-zinc-200 pt-8"
-          >
-            <p className="text-[11px] font-semibold uppercase tracking-wide text-india-green">
+          <div data-reveal style={delay("400ms")} className="mt-10 border-t border-zinc-200 pt-8">
+            <p className="text-[11px] font-semibold tracking-wide text-india-green uppercase">
               {rosterSec.executiveLabel}
             </p>
             <ul className="mt-2 grid gap-x-8 gap-y-1 sm:grid-cols-2 lg:grid-cols-5">
@@ -293,12 +260,7 @@ export default async function LeadershipPage() {
           <TierHead label={presSec.tagline} title={presSec.headline} />
           <div className="mt-8">
             {president.map((p) => (
-              <WideCard
-                key={p.slug}
-                person={p}
-                featured
-                readProfileLabel={readProfileLabel}
-              />
+              <WideCard key={p.slug} person={p} featured readProfileLabel={readProfileLabel} />
             ))}
           </div>
         </div>
@@ -310,12 +272,7 @@ export default async function LeadershipPage() {
           <TierHead label={vpSec.tagline} title={vpSec.headline} />
           <div className="mt-8 grid gap-5 lg:grid-cols-3">
             {vicePresidents.map((p, i) => (
-              <WideCard
-                key={p.slug}
-                person={p}
-                index={i}
-                readProfileLabel={readProfileLabel}
-              />
+              <WideCard key={p.slug} person={p} index={i} readProfileLabel={readProfileLabel} />
             ))}
           </div>
         </div>
@@ -327,12 +284,7 @@ export default async function LeadershipPage() {
           <TierHead label={secSec.tagline} title={secSec.headline} />
           <div className="mt-8 grid gap-5 lg:grid-cols-3">
             {secretaryTreasurer.map((p, i) => (
-              <WideCard
-                key={p.slug}
-                person={p}
-                index={i}
-                readProfileLabel={readProfileLabel}
-              />
+              <WideCard key={p.slug} person={p} index={i} readProfileLabel={readProfileLabel} />
             ))}
           </div>
         </div>

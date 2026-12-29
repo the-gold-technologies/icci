@@ -28,9 +28,7 @@ export default function CustomCode({
   html: string | null | undefined;
   placement: "head" | "body";
 }) {
-  const tags = parseCustomCode(html).filter(
-    (t) => placement === "body" || HEAD_TAGS.has(t.tag),
-  );
+  const tags = parseCustomCode(html).filter((t) => placement === "body" || HEAD_TAGS.has(t.tag));
   if (!tags.length) return null;
 
   return tags.map(({ tag, attrs, content }, i) => {
@@ -47,8 +45,7 @@ export default function CustomCode({
     const props: Record<string, unknown> = { key };
     for (const [name, value] of Object.entries(attrs)) {
       // A bare attribute (`async`, `data-cfasync`) is a boolean only where React treats it as one
-      props[REACT_PROPS[name] ?? name] =
-        value === true && !BOOLEAN_ATTRS.has(name) ? "" : value;
+      props[REACT_PROPS[name] ?? name] = value === true && !BOOLEAN_ATTRS.has(name) ? "" : value;
     }
     if (content) props.dangerouslySetInnerHTML = { __html: content };
     return createElement(tag, props);

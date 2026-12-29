@@ -23,7 +23,13 @@ export type HeroSlides = {
 
 // Full-bleed photo slider. The hero copy is passed in and sits bottom-left;
 // the side panel (trust points, members card, sliding "we represent" card) sits bottom-right.
-export default function HeroCarousel({ children, hero }: { children: ReactNode; hero: HeroSlides }) {
+export default function HeroCarousel({
+  children,
+  hero,
+}: {
+  children: ReactNode;
+  hero: HeroSlides;
+}) {
   const list = hero.slides;
   const fList = hero.fields;
   const [active, setActive] = useState(0);
@@ -48,7 +54,10 @@ export default function HeroCarousel({ children, hero }: { children: ReactNode; 
       aria-label="Construction across India"
     >
       {/* On load the photo eases in from a slight zoom as the splash curtain lifts */}
-      <div className="enter-settle absolute inset-0" style={delay("calc(var(--after-splash) * 0.8)")}>
+      <div
+        className="enter-settle absolute inset-0"
+        style={delay("calc(var(--after-splash) * 0.8)")}
+      >
         {list.map((s, i) => (
           <div
             key={i}
@@ -71,17 +80,26 @@ export default function HeroCarousel({ children, hero }: { children: ReactNode; 
       {/* Top fade so the transparent navbar stays legible on any photo */}
       <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-[#1a0f08]/70 via-[#1a0f08]/30 to-transparent" />
       <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-[#1a0f08]/85 via-[#1a0f08]/30 to-transparent" />
-      <div className="absolute inset-y-0 right-0 hidden w-1/2 bg-gradient-to-l from-[#1a0f08]/60 via-[#1a0f08]/25 to-transparent backdrop-blur-[3px] [mask-image:linear-gradient(to_left,black_35%,transparent)] lg:block" />
+      <div className="absolute inset-y-0 right-0 hidden w-1/2 bg-gradient-to-l from-[#1a0f08]/60 via-[#1a0f08]/25 to-transparent [mask-image:linear-gradient(to_left,black_35%,transparent)] backdrop-blur-[3px] lg:block" />
 
-      <div className="relative mx-auto flex w-full max-w-7xl flex-col justify-end gap-10 px-4 pb-10 pt-32 sm:px-6 lg:flex-row lg:items-end lg:justify-between lg:px-8 lg:pb-14">
+      <div className="relative mx-auto flex w-full max-w-7xl flex-col justify-end gap-10 px-4 pt-32 pb-10 sm:px-6 lg:flex-row lg:items-end lg:justify-between lg:px-8 lg:pb-14">
         <div className="max-w-2xl [text-shadow:0_2px_16px_rgba(0,0,0,0.35)]">{children}</div>
 
-        <div className="enter relative flex w-full flex-col gap-5 lg:w-auto lg:items-end" style={afterSplash(550)}>
+        <div
+          className="enter relative flex w-full flex-col gap-5 lg:w-auto lg:items-end"
+          style={afterSplash(550)}
+        >
           <ul className="hidden space-y-1.5 text-right text-sm font-medium text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.6)] lg:block">
             {hero.trustPoints.map((t, i) => (
               <li key={i} className="flex items-center justify-end gap-2">
                 {t}
-                <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-saffron" fill="none" stroke="currentColor" strokeWidth={2.5}>
+                <svg
+                  viewBox="0 0 24 24"
+                  className="h-4 w-4 shrink-0 text-saffron"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={2.5}
+                >
                   <path d="M5 12l5 5L19 7" />
                 </svg>
               </li>
@@ -89,19 +107,29 @@ export default function HeroCarousel({ children, hero }: { children: ReactNode; 
           </ul>
 
           <div className="hidden items-stretch gap-4 rounded-2xl border border-white/20 bg-white/10 p-3 backdrop-blur-md lg:flex">
-            <div className="flex flex-col justify-between py-1 pl-2 pr-2">
+            <div className="flex flex-col justify-between py-1 pr-2 pl-2">
               <div>
-                <p className="text-3xl font-bold leading-none">{hero.membersValue}</p>
+                <p className="text-3xl leading-none font-bold">{hero.membersValue}</p>
                 <p className="mt-1.5 text-xs text-white/75">{hero.membersLabel}</p>
                 <span className="tricolor mt-3 block h-1 w-12 rounded-full" />
               </div>
-              <a href={hero.membersCtaLink} className="group mt-4 flex items-center gap-1.5 text-sm font-semibold text-white transition hover:text-saffron">
+              <a
+                href={hero.membersCtaLink}
+                className="group mt-4 flex items-center gap-1.5 text-sm font-semibold text-white transition hover:text-saffron"
+              >
                 {hero.membersCtaLabel}
-                <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" strokeWidth={2.25} aria-hidden />
+                <ArrowRight
+                  className="h-4 w-4 transition group-hover:translate-x-1"
+                  strokeWidth={2.25}
+                  aria-hidden
+                />
               </a>
             </div>
 
-            <div className="relative h-32 w-48 overflow-hidden rounded-xl" aria-label="Who we represent">
+            <div
+              className="relative h-32 w-48 overflow-hidden rounded-xl"
+              aria-label="Who we represent"
+            >
               {fList.map((f, i) => (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -115,25 +143,33 @@ export default function HeroCarousel({ children, hero }: { children: ReactNode; 
               <button
                 onClick={() => setField((i) => (i + 1) % Math.max(fList.length, 1))}
                 aria-label="Next field"
-                className="absolute right-2 top-2 grid h-8 w-8 place-items-center rounded-full bg-saffron text-white transition hover:scale-110"
+                className="absolute top-2 right-2 grid h-8 w-8 place-items-center rounded-full bg-saffron text-white transition hover:scale-110"
               >
                 <ChevronRight className="h-4 w-4" strokeWidth={2.5} aria-hidden />
               </button>
               <span className="absolute inset-x-3 bottom-2.5">
-                <span className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-white/70">{hero.fieldsLabel}</span>
-                <span key={field} className="block animate-[rise_0.5s_ease-out_both] truncate text-sm font-semibold">
+                <span className="block text-[10px] font-semibold tracking-[0.18em] text-white/70 uppercase">
+                  {hero.fieldsLabel}
+                </span>
+                <span
+                  key={field}
+                  className="block animate-[rise_0.5s_ease-out_both] truncate text-sm font-semibold"
+                >
                   {fList[field]?.label}
                 </span>
               </span>
-              <span className="absolute left-3 top-3 flex gap-1">
+              <span className="absolute top-3 left-3 flex gap-1">
                 {fList.map((_, i) => (
-                  <span key={i} className={`h-1 rounded-full transition-all ${i === field ? "w-4 bg-white" : "w-1.5 bg-white/50"}`} />
+                  <span
+                    key={i}
+                    className={`h-1 rounded-full transition-all ${i === field ? "w-4 bg-white" : "w-1.5 bg-white/50"}`}
+                  />
                 ))}
               </span>
             </div>
           </div>
 
-          <div className="flex gap-2 lg:absolute lg:-bottom-7 lg:right-0">
+          <div className="flex gap-2 lg:absolute lg:right-0 lg:-bottom-7">
             {list.map((s, i) => (
               <button
                 key={i}

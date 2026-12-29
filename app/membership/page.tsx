@@ -45,8 +45,15 @@ export default async function MembershipPage() {
           <SectionHead eyebrow={howToJoin.tagline} title={howToJoin.headline} />
           <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {howToJoin.steps.map((st: { title: string; text: string }, i: number) => (
-              <li key={i} data-reveal style={delay(`${i * 100}ms`)} className="rounded-2xl border border-zinc-200 bg-white p-6">
-                <span className="grid h-10 w-10 place-items-center rounded-full bg-saffron text-sm font-bold text-white">{i + 1}</span>
+              <li
+                key={i}
+                data-reveal
+                style={delay(`${i * 100}ms`)}
+                className="rounded-2xl border border-zinc-200 bg-white p-6"
+              >
+                <span className="grid h-10 w-10 place-items-center rounded-full bg-saffron text-sm font-bold text-white">
+                  {i + 1}
+                </span>
                 <h3 className="mt-4 font-semibold text-ink">{st.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-steel">{st.text}</p>
               </li>
@@ -58,7 +65,11 @@ export default async function MembershipPage() {
       {/* ───────────── Apply ───────────── */}
       <section className="bg-cream py-20 lg:py-24">
         <div className={container}>
-          <MembershipEnquiry copy={s.MembershipEnquirySection} categories={categories.categories} email={site.email} />
+          <MembershipEnquiry
+            copy={s.MembershipEnquirySection}
+            categories={categories.categories}
+            email={site.email}
+          />
         </div>
       </section>
     </main>

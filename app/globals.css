@@ -35,7 +35,11 @@ body {
 }
 
 .hatch {
-  background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0 2px, transparent 2px 14px);
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.12) 0 2px,
+    transparent 2px 14px
+  );
 }
 
 /* ───────────── Motion ───────────── */
@@ -44,43 +48,88 @@ body {
 }
 
 @keyframes rise {
-  from { opacity: 0; transform: translateY(28px); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 @keyframes drop {
-  from { transform: translateY(-100%); }
-  to { transform: none; }
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: none;
+  }
 }
 @keyframes draw {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }
 @keyframes settle {
-  from { opacity: 0; transform: scale(1.12); }
-  to { opacity: 1; transform: scale(1); }
+  from {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 @keyframes drift {
-  from { transform: scale(1.04); }
-  to { transform: scale(1.14) translate(-1.5%, -1%); }
+  from {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1.14) translate(-1.5%, -1%);
+  }
 }
 @keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
 }
 @keyframes pop {
-  0% { transform: scale(0.4); opacity: 0; }
-  60% { transform: scale(1.12); opacity: 1; }
-  100% { transform: scale(1); }
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 @keyframes tick {
-  to { stroke-dashoffset: 0; }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 @keyframes fill {
-  from { width: 0; }
-  to { width: 100%; }
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
 }
 @keyframes spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* On-load entrance; stagger with style={{ "--d": "120ms" }} */
@@ -123,8 +172,7 @@ body {
   object-fit: cover;
   /* Fallback for browsers without container units: keeps the face inside the frame */
   object-position: calc(var(--fx) * 100%) calc(var(--fy) * 100%);
-  object-position:
-    clamp(calc(100cqw - var(--w)), calc(50cqw - var(--fx) * var(--w)), 0px)
+  object-position: clamp(calc(100cqw - var(--w)), calc(50cqw - var(--fx) * var(--w)), 0px)
     clamp(calc(100cqh - var(--h)), calc(50cqh - var(--fy) * var(--h)), 0px);
 }
 
@@ -134,7 +182,8 @@ body {
     opacity: 0;
     transform: translateY(32px);
     /* Reveal props get the stagger delay; hover props (translate, shadow, colours) stay instant-start */
-    transition-property: opacity, transform, translate, box-shadow, border-color, background-color, color;
+    transition-property:
+      opacity, transform, translate, box-shadow, border-color, background-color, color;
     transition-duration: 0.8s, 0.8s, 0.3s, 0.3s, 0.3s, 0.3s, 0.3s;
     transition-timing-function: var(--ease-out);
     transition-delay: var(--d, 0ms), var(--d, 0ms), 0s, 0s, 0s, 0s, 0s;
@@ -156,14 +205,23 @@ body {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  transition: background-color 0.3s, color 0.3s, transform 0.2s var(--ease-out), box-shadow 0.3s;
+  transition:
+    background-color 0.3s,
+    color 0.3s,
+    transform 0.2s var(--ease-out),
+    box-shadow 0.3s;
 }
 .cta::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 70%
+  );
   transform: translateX(-120%);
   transition: transform 0.7s var(--ease-out);
 }
@@ -442,7 +500,7 @@ html.no-splash .splash {
   counter-set: list-3 list-4 list-5 list-6 list-7 list-8;
 }
 .legal-body li.ql-indent-2 {
-  margin-left: 3.0em;
+  margin-left: 3em;
 }
 .legal-body p.ql-indent-2,
 .legal-body h1.ql-indent-2,
@@ -480,7 +538,7 @@ html.no-splash .splash {
   counter-set: list-5 list-6 list-7 list-8;
 }
 .legal-body li.ql-indent-4 {
-  margin-left: 6.0em;
+  margin-left: 6em;
 }
 .legal-body p.ql-indent-4,
 .legal-body h1.ql-indent-4,
@@ -518,7 +576,7 @@ html.no-splash .splash {
   counter-set: list-7 list-8;
 }
 .legal-body li.ql-indent-6 {
-  margin-left: 9.0em;
+  margin-left: 9em;
 }
 .legal-body p.ql-indent-6,
 .legal-body h1.ql-indent-6,
@@ -553,7 +611,7 @@ html.no-splash .splash {
   content: counter(list-8, lower-roman) ". ";
 }
 .legal-body li.ql-indent-8 {
-  margin-left: 12.0em;
+  margin-left: 12em;
 }
 .legal-body p.ql-indent-8,
 .legal-body h1.ql-indent-8,

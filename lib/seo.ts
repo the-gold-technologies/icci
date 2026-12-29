@@ -37,7 +37,12 @@ export async function buildMetadata(input: SeoInput): Promise<Metadata> {
   return {
     title: title ? { absolute: title } : undefined,
     description,
-    keywords: input.keywords ? input.keywords.split(",").map((k) => k.trim()).filter(Boolean) : undefined,
+    keywords: input.keywords
+      ? input.keywords
+          .split(",")
+          .map((k) => k.trim())
+          .filter(Boolean)
+      : undefined,
     alternates: { canonical: url },
     robots: input.noIndex ? { index: false, follow: true } : undefined,
     openGraph: {

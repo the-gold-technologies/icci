@@ -45,7 +45,10 @@ export default async function InitiativesPage() {
         <div className={`${container} grid items-start gap-12 lg:grid-cols-[1fr_1.4fr]`}>
           <div>
             <SectionHead eyebrow={who.tagline} title={who.headline} intro={who.intro} />
-            <Link href={who.ctaLink} className="mt-8 inline-flex rounded-full bg-saffron px-6 py-3 font-semibold text-white transition hover:bg-india-green">
+            <Link
+              href={who.ctaLink}
+              className="mt-8 inline-flex rounded-full bg-saffron px-6 py-3 font-semibold text-white transition hover:bg-india-green"
+            >
               {who.ctaLabel}
             </Link>
           </div>

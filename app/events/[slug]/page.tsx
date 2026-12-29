@@ -7,7 +7,16 @@ import { container, Eyebrow } from "@/components/ui";
 import { eventStartDate, getEvents, getPage, getSite } from "@/lib/content";
 import { sanitizeHtml, withHeadingAnchors } from "@/lib/legal";
 import { absoluteUrl, buildMetadata } from "@/lib/seo";
-import { ArrowLeft, ArrowUpRight, CalendarDays, Clock, Download, Mail, MapPin, Phone } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  CalendarDays,
+  Clock,
+  Download,
+  Mail,
+  MapPin,
+  Phone,
+} from "lucide-react";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -39,7 +48,9 @@ export default async function EventPage({ params }: Props) {
   const cover = event.img || page.sections.EventsHeroSection.image;
   const { html, headings } = withHeadingAnchors(sanitizeHtml(event.content || ""));
   // Site files download directly; CMS uploads (another domain) go through ./brochure to force a download
-  const brochureHref = event.brochure && (event.brochure.startsWith("/") ? event.brochure : `/events/${slug}/brochure`);
+  const brochureHref =
+    event.brochure &&
+    (event.brochure.startsWith("/") ? event.brochure : `/events/${slug}/brochure`);
   const more = events.filter((e) => e.slug && e.slug !== slug && !e.isPast).slice(0, 2);
   const startDate = eventStartDate(event.date);
   const facts = [
@@ -72,18 +83,33 @@ export default async function EventPage({ params }: Props) {
       {/* ───────────── Event header ───────────── */}
       <section className="relative overflow-hidden text-white">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={cover} alt={(event.img && event.imgAlt) || ""} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
+        <img
+          src={cover}
+          alt={(event.img && event.imgAlt) || ""}
+          fetchPriority="high"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
         <div className="absolute inset-0 bg-gradient-to-t from-[#1a0f08]/90 via-[#1a0f08]/55 to-[#1a0f08]/35" />
-        <div className={`${container} relative pb-14 pt-40 lg:pb-16 lg:pt-48`}>
-          <Link href="/events" className="group inline-flex items-center gap-1.5 text-sm font-semibold text-white/80 hover:text-saffron">
-            <ArrowLeft className="h-4 w-4 transition group-hover:-translate-x-1" strokeWidth={2} aria-hidden /> All events
+        <div className={`${container} relative pt-40 pb-14 lg:pt-48 lg:pb-16`}>
+          <Link
+            href="/events"
+            className="group inline-flex items-center gap-1.5 text-sm font-semibold text-white/80 hover:text-saffron"
+          >
+            <ArrowLeft
+              className="h-4 w-4 transition group-hover:-translate-x-1"
+              strokeWidth={2}
+              aria-hidden
+            />{" "}
+            All events
           </Link>
           <p className="mt-6 text-xs">
-            <span className="rounded-full bg-saffron px-2.5 py-1 font-semibold uppercase tracking-wide">
+            <span className="rounded-full bg-saffron px-2.5 py-1 font-semibold tracking-wide uppercase">
               {event.isPast ? "Past event" : "Upcoming event"}
             </span>
           </p>
-          <h1 className="mt-4 max-w-4xl text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl">{event.title}</h1>
+          <h1 className="mt-4 max-w-4xl text-3xl leading-tight font-semibold tracking-tight sm:text-4xl lg:text-5xl">
+            {event.title}
+          </h1>
           {event.theme && (
             <p className="mt-5 text-lg text-white/85">
               Theme: <span className="font-semibold text-white">{event.theme}</span>
@@ -94,7 +120,11 @@ export default async function EventPage({ params }: Props) {
             {event.date} · {event.location}
           </p>
           {brochureHref && (
-            <a href={brochureHref} download className="cta mt-7 inline-flex items-center gap-2 rounded-full bg-saffron px-7 py-3.5 text-sm font-semibold text-white">
+            <a
+              href={brochureHref}
+              download
+              className="cta mt-7 inline-flex items-center gap-2 rounded-full bg-saffron px-7 py-3.5 text-sm font-semibold text-white"
+            >
               <Download className="h-4 w-4" strokeWidth={2.25} aria-hidden /> Download brochure
             </a>
           )}
@@ -116,8 +146,10 @@ export default async function EventPage({ params }: Props) {
                   <span className="row-span-2 grid h-10 w-10 place-items-center rounded-xl bg-saffron/10 text-saffron">
                     <Icon className="h-5 w-5" strokeWidth={2} aria-hidden />
                   </span>
-                  <dt className="text-xs font-semibold uppercase tracking-wide text-steel">{label}</dt>
-                  <dd className="mt-0.5 font-semibold leading-snug text-ink">{value}</dd>
+                  <dt className="text-xs font-semibold tracking-wide text-steel uppercase">
+                    {label}
+                  </dt>
+                  <dd className="mt-0.5 leading-snug font-semibold text-ink">{value}</dd>
                 </div>
               ))}
             </dl>
@@ -142,13 +174,21 @@ export default async function EventPage({ params }: Props) {
               {event.contactRole && <p className="text-sm text-white/70">{event.contactRole}</p>}
               <div className="mt-4 space-y-3 text-sm font-medium">
                 {event.contactPhone && (
-                  <a href={`tel:${event.contactPhone.replace(/[^\d+]/g, "")}`} className="flex items-center gap-3 hover:text-saffron">
-                    <Phone className="h-4 w-4 shrink-0 text-saffron" strokeWidth={2} aria-hidden /> {event.contactPhone}
+                  <a
+                    href={`tel:${event.contactPhone.replace(/[^\d+]/g, "")}`}
+                    className="flex items-center gap-3 hover:text-saffron"
+                  >
+                    <Phone className="h-4 w-4 shrink-0 text-saffron" strokeWidth={2} aria-hidden />{" "}
+                    {event.contactPhone}
                   </a>
                 )}
                 {event.contactEmail && (
-                  <a href={`mailto:${event.contactEmail}`} className="flex items-center gap-3 break-all hover:text-saffron">
-                    <Mail className="h-4 w-4 shrink-0 text-saffron" strokeWidth={2} aria-hidden /> {event.contactEmail}
+                  <a
+                    href={`mailto:${event.contactEmail}`}
+                    className="flex items-center gap-3 break-all hover:text-saffron"
+                  >
+                    <Mail className="h-4 w-4 shrink-0 text-saffron" strokeWidth={2} aria-hidden />{" "}
+                    {event.contactEmail}
                   </a>
                 )}
               </div>
@@ -159,11 +199,16 @@ export default async function EventPage({ params }: Props) {
             <div className="hidden rounded-2xl border border-zinc-200 bg-white p-6 lg:sticky lg:top-28 lg:block">
               {headings.length > 1 && (
                 <nav aria-label="On this page">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-steel">On this page</p>
+                  <p className="text-xs font-semibold tracking-wide text-steel uppercase">
+                    On this page
+                  </p>
                   <ol className="mt-4 space-y-2 border-l border-zinc-200 text-sm">
                     {headings.map((h) => (
                       <li key={h.id}>
-                        <a href={`#${h.id}`} className="-ml-px block border-l border-transparent pl-4 text-steel hover:border-saffron hover:text-saffron">
+                        <a
+                          href={`#${h.id}`}
+                          className="-ml-px block border-l border-transparent pl-4 text-steel hover:border-saffron hover:text-saffron"
+                        >
                           {h.text}
                         </a>
                       </li>
@@ -193,7 +238,11 @@ export default async function EventPage({ params }: Props) {
             <h2 className="mt-4 text-2xl font-bold text-ink">More upcoming events</h2>
             <div className="mt-6 grid gap-4">
               {more.map((e) => (
-                <EventCard key={e.id} event={e} fallbackImage={page.sections.EventsHeroSection.image} />
+                <EventCard
+                  key={e.id}
+                  event={e}
+                  fallbackImage={page.sections.EventsHeroSection.image}
+                />
               ))}
             </div>
           </div>

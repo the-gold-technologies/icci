@@ -16,8 +16,16 @@ export default async function ContactPage() {
   // Address, phone and email are the global contact details (SEO › Global), shared with the footer
   const rows = [
     { label: details.addressLabel, value: site.address },
-    { label: details.phoneLabel, value: site.phone, href: site.phone ? `tel:${site.phone.replace(/\s/g, "")}` : undefined },
-    { label: details.emailLabel, value: site.email, href: site.email ? `mailto:${site.email}` : undefined },
+    {
+      label: details.phoneLabel,
+      value: site.phone,
+      href: site.phone ? `tel:${site.phone.replace(/\s/g, "")}` : undefined,
+    },
+    {
+      label: details.emailLabel,
+      value: site.email,
+      href: site.email ? `mailto:${site.email}` : undefined,
+    },
   ].filter((r) => r.value);
 
   return (
@@ -32,7 +40,9 @@ export default async function ContactPage() {
             <div className="space-y-6">
               {rows.map((r) => (
                 <div key={r.label} className="border-l-2 border-saffron pl-5">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-steel">{r.label}</p>
+                  <p className="text-xs font-semibold tracking-wide text-steel uppercase">
+                    {r.label}
+                  </p>
                   {r.href ? (
                     <a href={r.href} className="mt-1 block text-lg hover:text-saffron">
                       {r.value}
@@ -44,7 +54,12 @@ export default async function ContactPage() {
               ))}
               {details.mapEmbedUrl && (
                 <div className="overflow-hidden rounded-2xl border border-zinc-200">
-                  <iframe title={details.mapTitle} src={details.mapEmbedUrl} className="h-64 w-full grayscale" loading="lazy" />
+                  <iframe
+                    title={details.mapTitle}
+                    src={details.mapEmbedUrl}
+                    className="h-64 w-full grayscale"
+                    loading="lazy"
+                  />
                 </div>
               )}
             </div>

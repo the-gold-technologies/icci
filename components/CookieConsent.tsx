@@ -71,7 +71,11 @@ function save(analytics: boolean) {
 /** "Cookie settings" link for the footer: reopens the banner. */
 export function CookieSettingsButton({ className }: { className?: string }) {
   return (
-    <button type="button" className={className} onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))}>
+    <button
+      type="button"
+      className={className}
+      onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))}
+    >
       Cookie settings
     </button>
   );
@@ -112,7 +116,7 @@ export default function CookieConsent() {
             type="button"
             onClick={() => choose(parse(raw)?.analytics ?? false)}
             aria-label="Close"
-            className="absolute right-3 top-3 grid h-8 w-8 place-items-center rounded-full text-steel hover:bg-concrete hover:text-ink"
+            className="absolute top-3 right-3 grid h-8 w-8 place-items-center rounded-full text-steel hover:bg-concrete hover:text-ink"
           >
             <X className="h-4 w-4" />
           </button>
@@ -125,9 +129,12 @@ export default function CookieConsent() {
                 We value your privacy
               </p>
               <p className="mt-1 text-sm leading-relaxed text-steel">
-                We use essential cookies to make this website work and, with your consent, analytics cookies to understand how it is used.
-                Read our{" "}
-                <Link href="/cookie-policy" className="font-medium text-saffron underline-offset-2 hover:underline">
+                We use essential cookies to make this website work and, with your consent, analytics
+                cookies to understand how it is used. Read our{" "}
+                <Link
+                  href="/cookie-policy"
+                  className="font-medium text-saffron underline-offset-2 hover:underline"
+                >
                   Cookie Policy
                 </Link>
                 .

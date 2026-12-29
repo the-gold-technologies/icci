@@ -1,12 +1,5 @@
 import Link from "next/link";
-import {
-  afterSplash,
-  container,
-  delay,
-  Heading,
-  HeroHeadline,
-  SectionHead,
-} from "@/components/ui";
+import { afterSplash, container, delay, Heading, HeroHeadline, SectionHead } from "@/components/ui";
 import HeroCarousel from "@/components/HeroCarousel";
 import {
   BenefitsList,
@@ -18,13 +11,7 @@ import {
   ObjectivesGrid,
   StakeholderList,
 } from "@/components/sections";
-import {
-  getLeaders,
-  getNews,
-  getPage,
-  getSite,
-  paragraphs,
-} from "@/lib/content";
+import { getLeaders, getNews, getPage, getSite, paragraphs } from "@/lib/content";
 import { headingTag, homeMetadata } from "@/lib/seo";
 import { ArrowRight } from "lucide-react";
 
@@ -63,15 +50,14 @@ function withHighlight(text: string, highlight: string) {
 
 export default async function Home() {
   // Cards on the home page are shared with (and edited under) the Initiatives and Membership pages
-  const [home, initiativesPage, membershipPage, leaders, articles, site] =
-    await Promise.all([
-      getPage("home"),
-      getPage("initiatives"),
-      getPage("membership"),
-      getLeaders(),
-      getNews(),
-      getSite(),
-    ]);
+  const [home, initiativesPage, membershipPage, leaders, articles, site] = await Promise.all([
+    getPage("home"),
+    getPage("initiatives"),
+    getPage("membership"),
+    getLeaders(),
+    getNews(),
+    getSite(),
+  ]);
 
   const s = home.sections;
   const hero = s.HeroSection;
@@ -91,7 +77,7 @@ export default async function Home() {
       <section className="relative text-ink">
         <HeroCarousel hero={hero}>
           <p
-            className="enter flex items-center gap-3 text-xs font-medium uppercase tracking-[0.2em] text-white/85"
+            className="enter flex items-center gap-3 text-xs font-medium tracking-[0.2em] text-white/85 uppercase"
             style={afterSplash(150)}
           >
             <span
@@ -102,15 +88,12 @@ export default async function Home() {
           </p>
           <Heading
             as={headingTag(site.headingOptions)}
-            className="enter mt-5 text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl"
+            className="enter mt-5 text-4xl leading-[1.1] font-semibold tracking-tight sm:text-5xl lg:text-6xl"
             style={afterSplash(300)}
           >
             <HeroHeadline hero={hero} />
           </Heading>
-          <div
-            className="enter mt-8 flex flex-wrap gap-4"
-            style={afterSplash(450)}
-          >
+          <div className="enter mt-8 flex flex-wrap gap-4" style={afterSplash(450)}>
             <a
               href={hero.primaryCtaLink}
               className="group inline-flex items-center gap-2 rounded-full bg-saffron px-7 py-3.5 font-semibold text-white shadow-lg shadow-black/20 transition hover:bg-saffron/90"
@@ -136,38 +119,34 @@ export default async function Home() {
           <dl
             className={`${container} grid grid-cols-2 gap-x-4 gap-y-6 py-6 lg:flex lg:justify-between`}
           >
-            {s.HighlightsSection.stats.map(
-              (stat: { value: string; label: string }, i: number) => (
-                <div
-                  key={i}
-                  className="enter flex items-center gap-3"
-                  style={afterSplash(700 + i * 100)}
-                >
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-saffron text-white">
-                    <svg
-                      viewBox="0 0 24 24"
-                      className="h-5 w-5"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth={2}
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden
-                    >
-                      {statIcons[i % statIcons.length]}
-                    </svg>
-                  </span>
-                  <div className="text-left">
-                    <dt className="text-xl font-bold leading-none text-ink">
-                      {stat.value}
-                    </dt>
-                    <dd className="mt-1 text-xs font-medium uppercase tracking-wide text-steel">
-                      {stat.label}
-                    </dd>
-                  </div>
+            {s.HighlightsSection.stats.map((stat: { value: string; label: string }, i: number) => (
+              <div
+                key={i}
+                className="enter flex items-center gap-3"
+                style={afterSplash(700 + i * 100)}
+              >
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-saffron text-white">
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="h-5 w-5"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden
+                  >
+                    {statIcons[i % statIcons.length]}
+                  </svg>
+                </span>
+                <div className="text-left">
+                  <dt className="text-xl leading-none font-bold text-ink">{stat.value}</dt>
+                  <dd className="mt-1 text-xs font-medium tracking-wide text-steel uppercase">
+                    {stat.label}
+                  </dd>
                 </div>
-              ),
-            )}
+              </div>
+            ))}
           </dl>
         </div>
       </section>
@@ -188,22 +167,18 @@ export default async function Home() {
             </div>
           </div>
           <div className="grid gap-5 sm:grid-cols-2">
-            {about.cards.map(
-              (c: { title: string; text: string }, i: number) => (
-                <div
-                  key={i}
-                  data-reveal
-                  style={delay(`${i * 100}ms`)}
-                  className="group rounded-2xl border border-zinc-200 p-6 transition hover:-translate-y-1 hover:border-saffron hover:shadow-lg"
-                >
-                  <div className="mb-4 h-1 w-10 rounded-full bg-saffron transition-all group-hover:w-16" />
-                  <h3 className="font-semibold text-ink">{c.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-steel">
-                    {c.text}
-                  </p>
-                </div>
-              ),
-            )}
+            {about.cards.map((c: { title: string; text: string }, i: number) => (
+              <div
+                key={i}
+                data-reveal
+                style={delay(`${i * 100}ms`)}
+                className="group rounded-2xl border border-zinc-200 p-6 transition hover:-translate-y-1 hover:border-saffron hover:shadow-lg"
+              >
+                <div className="mb-4 h-1 w-10 rounded-full bg-saffron transition-all group-hover:w-16" />
+                <h3 className="font-semibold text-ink">{c.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-steel">{c.text}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -212,13 +187,8 @@ export default async function Home() {
       <section id="objectives" className="bg-concrete py-20 lg:py-28">
         <div className={container}>
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionHead
-              eyebrow={objectives.tagline}
-              title={objectives.headline}
-            />
-            <MoreLink href={objectives.linkHref}>
-              {objectives.linkLabel}
-            </MoreLink>
+            <SectionHead eyebrow={objectives.tagline} title={objectives.headline} />
+            <MoreLink href={objectives.linkHref}>{objectives.linkLabel}</MoreLink>
           </div>
           <div className="mt-10">
             <ObjectivesGrid items={shared.ObjectivesSection.items} />
@@ -228,9 +198,7 @@ export default async function Home() {
 
       {/* ───────────── Industry representation ───────────── */}
       <section className="py-20 lg:py-28">
-        <div
-          className={`${container} grid items-start gap-12 lg:grid-cols-[1fr_1.4fr]`}
-        >
+        <div className={`${container} grid items-start gap-12 lg:grid-cols-[1fr_1.4fr]`}>
           <SectionHead
             eyebrow={representation.tagline}
             title={representation.headline}
@@ -249,9 +217,7 @@ export default async function Home() {
               title={initiatives.headline}
               intro={initiatives.intro}
             />
-            <MoreLink href={initiatives.linkHref}>
-              {initiatives.linkLabel}
-            </MoreLink>
+            <MoreLink href={initiatives.linkHref}>{initiatives.linkLabel}</MoreLink>
           </div>
           <div className="mt-12">
             <InitiativesGrid items={shared.KeyInitiativesSection.items} />
@@ -268,9 +234,7 @@ export default async function Home() {
               title={leadership.headline}
               intro={leadership.intro}
             />
-            <MoreLink href={leadership.linkHref}>
-              {leadership.linkLabel}
-            </MoreLink>
+            <MoreLink href={leadership.linkHref}>{leadership.linkLabel}</MoreLink>
           </div>
           <div className="mt-12">
             <LeadersGrid leaders={leaders.officeBearers} />
@@ -287,17 +251,13 @@ export default async function Home() {
               title={membership.headline}
               intro={membership.intro}
             />
-            <MoreLink href={membership.linkHref}>
-              {membership.linkLabel}
-            </MoreLink>
+            <MoreLink href={membership.linkHref}>{membership.linkLabel}</MoreLink>
           </div>
           <div className="mt-12">
             <CategoriesGrid copy={shared.CategoriesSection} />
           </div>
           <div className="mt-14" data-reveal>
-            <h3 className="text-2xl font-bold text-ink">
-              {membership.benefitsHeading}
-            </h3>
+            <h3 className="text-2xl font-bold text-ink">{membership.benefitsHeading}</h3>
             <div className="mt-6">
               <BenefitsList items={shared.WhyJoinSection.benefits} />
             </div>
@@ -330,12 +290,12 @@ export default async function Home() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-6 text-white lg:p-7">
                   <div className="flex items-center gap-2 text-xs">
-                    <span className="rounded-full bg-saffron px-2.5 py-1 font-semibold uppercase tracking-wide">
+                    <span className="rounded-full bg-saffron px-2.5 py-1 font-semibold tracking-wide uppercase">
                       {featured.category}
                     </span>
                     <span className="text-white/75">{featured.date}</span>
                   </div>
-                  <h3 className="mt-3 text-xl font-semibold leading-snug sm:text-2xl">
+                  <h3 className="mt-3 text-xl leading-snug font-semibold sm:text-2xl">
                     {featured.title}
                   </h3>
                   <p className="mt-1.5 line-clamp-1 max-w-lg text-sm text-white/80">
@@ -371,17 +331,15 @@ export default async function Home() {
                     />
                     <div className="min-w-0">
                       <div className="flex items-center gap-2 text-[11px]">
-                        <span className="font-semibold uppercase tracking-wide text-saffron">
+                        <span className="font-semibold tracking-wide text-saffron uppercase">
                           {n.category}
                         </span>
                         <span className="text-steel">· {n.date}</span>
                       </div>
-                      <h3 className="mt-1 line-clamp-2 text-base font-semibold leading-snug text-ink group-hover:text-saffron">
+                      <h3 className="mt-1 line-clamp-2 text-base leading-snug font-semibold text-ink group-hover:text-saffron">
                         {n.title}
                       </h3>
-                      <p className="mt-1 line-clamp-1 text-sm text-steel">
-                        {n.excerpt}
-                      </p>
+                      <p className="mt-1 line-clamp-1 text-sm text-steel">{n.excerpt}</p>
                     </div>
                   </Link>
                 ))}
