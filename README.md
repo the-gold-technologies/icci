@@ -14,7 +14,7 @@ Built with **Next.js 16 (App Router)**, **TypeScript**, and **Tailwind CSS**. Fe
   - **Initiatives** (`/initiatives`): Core initiatives, objectives grid, and represented stakeholder disciplines.
   - **Leadership** (`/leadership`): Interactive leadership roster, tier breakdowns for National President, Vice Presidents, Secretariat, and Executive Committee with profile modals.
   - **Membership** (`/membership`): Benefits checklist, category tiers, application steps, and enquiry form (`#join`).
-  - **Events** (`/events`): Dynamic upcoming events spotlight and past events archive.
+  - **Events** (`/events` & `/events/[slug]`): Upcoming events and past events archive, each with a thumbnail and its own detail page.
   - **News & Articles** (`/news` & `/news/[slug]`): Filterable news browser, sidebar categories, full article reading view, and related stories.
   - **Contact Us** (`/contact`): Secretariat address, phone, email, Google Maps embed, and contact form.
 - **Dynamic SEO & Metadata**:

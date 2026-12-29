@@ -268,7 +268,7 @@ html.no-splash .splash {
   }
 }
 
-/* Rich text from the CMS (legal pages): the HTML the CMS editor (Quill 2) saves. Lists come as
+/* Rich text from the CMS (legal pages, events): the HTML the CMS editor (Quill 2) saves. Lists come as
    <ol><li data-list="bullet|ordered" class="ql-indent-N"><span class="ql-ui"></span>…</li></ol>;
    plain <ul>/<ol> (seeded content) is styled too. */
 .legal-body {
@@ -383,7 +383,7 @@ html.no-splash .splash {
 .legal-body li[data-list] {
   list-style: none;
   position: relative;
-  padding-left: 1.5em;
+  padding-left: 1.9em;
 }
 .legal-body li[data-list] > .ql-ui {
   position: absolute;
@@ -393,6 +393,7 @@ html.no-splash .splash {
   display: inline-block;
   width: 1.2em;
   color: var(--color-saffron);
+  white-space: nowrap;
 }
 .legal-body li[data-list="bullet"] > .ql-ui::before {
   content: "\2022";
@@ -563,4 +564,39 @@ html.no-splash .splash {
 }
 .legal-body li[data-list]:not([class*="ql-indent-"]) {
   counter-set: list-1 list-2 list-3 list-4 list-5 list-6 list-7 list-8;
+}
+
+/* Tables; the CMS editor has no header cells, so the first row is styled as the header */
+.legal-body .table-scroll {
+  overflow-x: auto;
+  border: 1px solid #e4e4e7;
+  border-radius: 1rem;
+}
+.legal-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.legal-body td,
+.legal-body th {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  vertical-align: top;
+}
+.legal-body tr + tr {
+  border-top: 1px solid #e4e4e7;
+}
+.legal-body tr:first-child > * {
+  background: var(--color-ink);
+  color: #ffffff;
+  font-weight: 600;
+}
+.legal-body td:first-child {
+  color: var(--color-ink);
+  font-weight: 500;
+}
+.legal-body tr:first-child > td:first-child {
+  color: #ffffff;
+  font-weight: 600;
 }

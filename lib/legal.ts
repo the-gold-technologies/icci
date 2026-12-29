@@ -40,7 +40,7 @@ const decode = (s: string) =>
     .replace(/&amp;/g, "&")
     .trim();
 
-/** Gives every <h2> an id and returns them for the "On this page" list. */
+/** Prepares rich text for display: gives every <h2> an id (returned for the "On this page" list) and wraps tables. */
 export function withHeadingAnchors(html: string): { html: string; headings: { id: string; text: string }[] } {
   const headings: { id: string; text: string }[] = [];
   const used = new Set<string>(["contact-us"]);
@@ -53,5 +53,7 @@ export function withHeadingAnchors(html: string): { html: string; headings: { id
     headings.push({ id, text });
     return `<h2 id="${id}">${inner}</h2>`;
   });
-  return { html: out, headings };
+  // Wide tables scroll sideways inside their own box on small screens
+  const scrollable = out.replace(/<table\b[\s\S]*?<\/table>/gi, (t) => `<div class="table-scroll" tabindex="0">${t}</div>`);
+  return { html: scrollable, headings };
 }

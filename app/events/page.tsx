@@ -1,4 +1,5 @@
 import Link from "next/link";
+import EventCard from "@/components/EventCard";
 import JsonLd from "@/components/JsonLd";
 import { container, delay, PageBanner, SectionHead } from "@/components/ui";
 import { getEvents, getPage, type Event } from "@/lib/content";
@@ -10,7 +11,7 @@ export const generateMetadata = () => pageMetadata("events", "/events");
 /** Events › Upcoming / Past section as saved in the CMS. */
 type ListCopy = { tagline: string; headline: string; emptyText: string; emptyCtaLabel: string; emptyCtaLink: string };
 
-function EventList({ items, copy }: { items: Event[]; copy: ListCopy }) {
+function EventList({ items, copy, fallbackImage }: { items: Event[]; copy: ListCopy; fallbackImage: string }) {
   if (items.length === 0) {
     return (
       <div className="rounded-2xl border border-dashed border-zinc-300 bg-white p-8 text-center" data-reveal>
@@ -24,16 +25,7 @@ function EventList({ items, copy }: { items: Event[]; copy: ListCopy }) {
   return (
     <div className="grid gap-4">
       {items.map((e, i) => (
-        <article key={e.id} data-reveal style={delay(`${i * 80}ms`)} className="grid gap-4 rounded-2xl border border-zinc-200 bg-white p-6 sm:grid-cols-[160px_1fr]">
-          <div>
-            <p className="font-semibold text-saffron">{e.date}</p>
-            <p className="text-sm text-steel">{e.location}</p>
-          </div>
-          <div>
-            <h3 className="text-lg font-semibold text-ink">{e.title}</h3>
-            <p className="mt-1 text-sm leading-relaxed text-steel">{e.text}</p>
-          </div>
-        </article>
+        <EventCard key={e.id} event={e} fallbackImage={fallbackImage} style={delay(`${i * 80}ms`)} />
       ))}
     </div>
   );
@@ -55,7 +47,7 @@ export default async function EventsPage() {
         <div className={container}>
           <SectionHead eyebrow={upcoming.tagline} title={upcoming.headline} />
           <div className="mt-8">
-            <EventList items={events.filter((e) => !e.isPast)} copy={upcoming} />
+            <EventList items={events.filter((e) => !e.isPast)} copy={upcoming} fallbackImage={s.EventsHeroSection.image} />
           </div>
         </div>
       </section>
@@ -64,7 +56,7 @@ export default async function EventsPage() {
         <div className={container}>
           <SectionHead eyebrow={past.tagline} title={past.headline} />
           <div className="mt-8">
-            <EventList items={events.filter((e) => e.isPast)} copy={past} />
+            <EventList items={events.filter((e) => e.isPast)} copy={past} fallbackImage={s.EventsHeroSection.image} />
           </div>
         </div>
       </section>

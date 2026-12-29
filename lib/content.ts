@@ -213,12 +213,40 @@ export const getNews = cache(async (): Promise<Article[]> => {
 
 export type Event = {
   id: string;
+  /** URL of the detail page (/events/<slug>); null on older events, which are listed without one. */
+  slug: string | null;
   title: string;
+  theme: string | null;
   date: string;
+  time: string | null;
   location: string;
   text: string;
+  img: string | null;
+  imgAlt: string | null;
+  /** Page content: HTML from the CMS rich-text editor */
+  content: string | null;
+  /** Brochure PDF; the download button is shown only when set */
+  brochure: string | null;
+  contactTitle: string | null;
+  contactName: string | null;
+  contactRole: string | null;
+  contactPhone: string | null;
+  contactEmail: string | null;
+  /** Optional button, e.g. a registration page */
+  link: string | null;
+  linkLabel: string | null;
+  metaTitle: string | null;
+  metaDescription: string | null;
   isPast: boolean;
 };
+
+/** ISO date for structured data from a single-day CMS date ("Saturday, 16 January 2027"); null for ranges or other text. */
+export function eventStartDate(date: string): string | null {
+  const m = /^(?:[a-z]+,?\s+)?(\d{1,2})\s+([a-z]+),?\s+(\d{4})$/i.exec(date.trim());
+  const month = m && MONTHS[m[2].toLowerCase()];
+  if (!m || month == null) return null;
+  return `${m[3]}-${String(month + 1).padStart(2, "0")}-${m[1].padStart(2, "0")}`;
+}
 
 export const getEvents = cache(async (): Promise<Event[]> => {
   const { data } = await cmsGet<{ data: Event[] }>("/events", [CmsTag.events]);
