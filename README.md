@@ -14,7 +14,7 @@ Built with **Next.js 16 (App Router)**, **TypeScript**, and **Tailwind CSS**. Fe
   - **Initiatives** (`/initiatives`): Core initiatives, objectives grid, and represented stakeholder disciplines.
   - **Leadership** (`/leadership`): Interactive leadership roster, tier breakdowns for National President, Vice Presidents, Secretariat, and Executive Committee with profile modals.
   - **Membership** (`/membership`): Benefits checklist, category tiers, application steps, and enquiry form (`#join`).
-  - **Events** (`/events` & `/events/[slug]`): Upcoming events and past events archive, each with a thumbnail and its own detail page.
+  - **Events** (`/events` & `/events/[slug]`): Upcoming and past event cards with photos, each opening a detail page with the full event content, date/time/venue, contact details, an "On this page" menu, and a brochure download when a PDF is uploaded in the CMS.
   - **News & Articles** (`/news` & `/news/[slug]`): Filterable news browser, sidebar categories, full article reading view, and related stories.
   - **Contact Us** (`/contact`): Secretariat address, phone, email, Google Maps embed, and contact form.
 - **Dynamic SEO & Metadata**:
@@ -112,9 +112,12 @@ The website functions as a headless consumer of the ICCI CMS:
   - `getPage(slug)`: Page sections and SEO metadata.
   - `getLeaders()`: Office bearers and executive committee members.
   - `getNews()`: Published articles and news items.
-  - `getEvents()`: Upcoming and past event records.
+  - `getEvents()`: Upcoming and past event records. The CMS decides which are past, from the event date.
   - `getNav()`: Navigation menu links, hierarchical dropdowns, and CTA action buttons.
-- **On-Demand Revalidation** (`app/api/revalidate/route.ts`): Receives webhook calls from the CMS whenever content is updated and invalidates matching cache tags (`site`, `page:<slug>`, `leaders`, `news`, `events`).
+- **Event Detail Pages** (`app/events/[slug]/page.tsx`): Render the rich-text content written in the CMS. The HTML is cleaned and its Heading 2s and tables prepared in `lib/legal.ts`, and it is styled by `.legal-body` in `app/globals.css` (both shared with the legal pages).
+- **Event Brochures** (`app/events/[slug]/brochure/route.ts`): Passes the event's PDF through as a download, because browsers ignore `<a download>` for files on another domain such as Cloudinary. Without a PDF the button is hidden and the route returns 404.
+- **Event Images & PDFs**: Stored on Cloudinary through the CMS, not in this repository.
+- **On-Demand Revalidation** (`app/api/revalidate/route.ts`): Receives webhook calls from the CMS whenever content is updated and invalidates matching cache tags (`site`, `page:<slug>`, `leaders`, `news`, `events`). Content is also refreshed hourly, so a direct database change or an event moving to Past can take an hour or two to appear.
 
 ---
 
